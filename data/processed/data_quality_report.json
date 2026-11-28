@@ -1,0 +1,17 @@
+{
+  "total_active": 1250,
+  "pct_with_abstract": 99.0,
+  "pct_with_keywords": 53.8,
+  "pct_with_degree_program": 97.7,
+  "pct_with_source_url": 100.0,
+  "pct_with_date": 100.0,
+  "languages": {
+    "fin": 1059,
+    "eng": 190,
+    "fra": 1
+  },
+  "year_range": [
+    "2008",
+    "2026"
+  ]
+}

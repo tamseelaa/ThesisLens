@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="static/style.xsl"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-11-28T21:50:31Z</responseDate><request verb="GetRecord" identifier="oai:theseus.fi:11111/301063" metadataPrefix="xoai">https://www.theseus.fi/server/oai/request</request><GetRecord><record><header><identifier>oai:theseus.fi:11111/301063</identifier><datestamp>2026-11-03T11:56:08Z</datestamp><setSpec>com_11111_52070</setSpec><setSpec>col_11111_52072</setSpec></header><metadata><metadata xmlns="http://www.lyncode.com/xoai" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.lyncode.com/xoai http://www.lyncode.com/xsd/xoai.xsd">
+   <element name="dc">
+      <element name="contributor">
+         <element name="author">
+            <element name="none">
+               <field name="value">Palonen, Jani</field>
+            </element>
+         </element>
+         <element name="organization">
+            <element name="none">
+               <field name="value">fi=Metropolia Ammattikorkeakoulu|sv=Metropolia University of Applied Sciences|en=Metropolia University of Applied Sciences|</field>
+            </element>
+         </element>
+      </element>
+      <element name="date">
+         <element name="accessioned">
+            <element name="none">
+               <field name="value">2025-06-09T07:29:51Z</field>
+            </element>
+         </element>
+         <element name="available">
+            <element name="none">
+               <field name="value">2025-06-09T07:29:51Z</field>
+            </element>
+         </element>
+         <element name="issued">
+            <element name="-">
+               <field name="value">2025</field>
+            </element>
+         </element>
+      </element>
+      <element name="identifier">
+         <element name="uri">
+            <element name="none">
+               <field name="value">https://www.theseus.fi/handle/11111/301063</field>
+            </element>
+         </element>
+         <element name="urn">
+            <element name="-">
+               <field name="value">URN:NBN:fi:amk-2025060621350</field>
+            </element>
+         </element>
+         <element name="olddbid">
+            <element name="none">
+               <field name="value">1006857</field>
+            </element>
+         </element>
+         <element name="oldhandle">
+            <element name="none">
+               <field name="value">10024/894605</field>
+            </element>
+         </element>
+         <element name="replicationrun">
+            <element name="none">
+               <field name="value">f849b0c2-c083-4b34-bbd5-e41c11e23ed7</field>
+            </element>
+         </element>
+      </element>
+      <element name="description">
+         <element name="abstract">
+            <element name="-">
+               <field name="value">Tahtituotanto on tuotu teollisuuden puolelta rakentamiseen. Tahtituotannolla tavoitellaan rakennushankkeen läpimenoajan lyhentämistä tehostamalla tuotantoprosessia. Rakentamisessa tahtituotanto näyttäytyy lean-rakentamisena, jossa poistetaan hukkaa eli tuottamatonta työtä. Tahtituotannolla on löydetty rakentamiseen selkeitä hyötyjä, mutta sen soveltaminen rakennustyömaalla muuttuvien tekijöiden takia luo haasteita toteutukseen.&#xd;
+&#xd;
+Opinnäytetyön tilaajana toimi Renevo Oy. Opinnäyteyön tarkoituksena oli tutkia tahtiaikatauluun vaikuttavia tekijöitä korjausrakennushankkeessa sekä miten tuotannon häiriöt vaikuttavat tahtiaikatauluun. Opinnäytetyössä tutkitaan ongelmakohtiin varautumista hankesuunnittelussa sekä etsitään ratkaisuja aikatauluviivästyksen toteutuessa. Pyrkimyksenä oli tuottaa tietoa, miten viivästyksiä kohdattaessa aikataululliset haitat saadaan mahdollisimman vähäisiksi.&#xd;
+&#xd;
+Tärkeänä osana tutkimustyötä on pääurakoisijan rooli tahtiaikataulun suunnittelussa ja laadinnassa. Työssä sivutaan tahtiaikataulun haasteita ja hyötyjä taloudellisesta näkökulmasta. Tutkimustyö toteutettiin etsimällä tietoa tuotannonohjausta ja tahtituotantoa käsittelevästä rakennusalan kirjallisuudesta sekä teemahaastatteluin. Työn lopussa haettiin ratkaisuja siihen, millaisilla toimilla aikataulunhallintaa voidaan parantaa ennakoimalla ja miten toimitaan aikatauluviivästyksien kohdalla.</field>
+            </element>
+         </element>
+      </element>
+      <element name="language">
+         <element name="iso">
+            <element name="-">
+               <field name="value">fin</field>
+            </element>
+         </element>
+      </element>
+      <element name="rights">
+         <element name="-">
+            <field name="value">fi=All rights reserved. This publication is copyrighted. You may download, display and print it for Your own personal use. Commercial use is prohibited.|sv=All rights reserved. This publication is copyrighted. You may download, display and print it for Your own personal use. Commercial use is prohibited.|en=All rights reserved. This publication is copyrighted. You may download, display and print it for Your own personal use. Commercial use is prohibited.|</field>
+         </element>
+         <element name="accessrights">
+            <element name="none">
+               <field name="value">Avoin saatavuus / Open access / Öppen tillgång</field>
+            </element>
+         </element>
+         <element name="accesslevel">
+            <element name="none">
+               <field name="value">openAccess</field>
+            </element>
+         </element>
+      </element>
+      <element name="subject">
+         <element name="yso">
+            <element name="-">
+               <field name="value">rakentaminen</field>
+               <field name="value">korjausrakentaminen</field>
+            </element>
+         </element>
+         <element name="degreeprogram">
+            <element name="-">
+               <field name="value">fi=Rakennus- ja yhdyskuntatekniikka|sv=Byggnads- och samhällsteknik|en=Civil and Construction Engineering|</field>
+            </element>
+         </element>
+         <element name="discipline">
+            <element name="-">
+               <field name="value">Rakennustekniikan tutkinto-ohjelma</field>
+            </element>
+         </element>
+         <element name="specialization">
+            <element name="-">
+               <field name="value">Rakentamisen projektinhallinta</field>
+            </element>
+         </element>
+      </element>
+      <element name="title">
+         <element name="-">
+            <field name="value">Tahtituotanto korjausrakentamisessa</field>
+         </element>
+      </element>
+      <element name="type">
+         <element name="ontasot">
+            <element name="-">
+               <field name="value">fi=AMK-opinnäytetyö|sv=YH-examensarbete|en=Bachelor's thesis|</field>
+            </element>
+         </element>
+      </element>
+      <element name="relation">
+         <element name="contractor">
+            <element name="-">
+               <field name="value">Renevo Oy</field>
+            </element>
+         </element>
+      </element>
+      <element name="source">
+         <element name="identifier">
+            <element name="none">
+               <field name="value">https://www.theseus.fi/handle/10024/894605</field>
+            </element>
+         </element>
+      </element>
+   </element>
+   <element name="bundles">
+      <element name="bundle">
+         <field name="name">THUMBNAIL</field>
+         <element name="bitstreams">
+            <element name="bitstream">
+               <field name="name">Palonen_Jani.pdf.jpg</field>
+               <field name="description">IM Thumbnail</field>
+               <field name="format">image/jpeg</field>
+               <field name="size">10818</field>
+               <field name="url">https://www.theseus.fi/bitstreams/43cfcf50-fc8f-4b56-a059-ab39be8096ea/download</field>
+               <field name="checksum">134f434bde4a6c77aa7d1a4141d02208</field>
+               <field name="checksumAlgorithm">MD5</field>
+               <field name="sid">4</field>
+               <field name="primary">false</field>
+               <element name="resourcePolicies">
+                  <element name="resourcePolicy">
+                     <field name="group">Anonymous</field>
+                     <field name="user"/>
+                     <field name="action">READ</field>
+                  </element>
+               </element>
+            </element>
+         </element>
+      </element>
+      <element name="bundle">
+         <field name="name">LICENSE</field>
+         <element name="bitstreams">
+            <element name="bitstream">
+               <field name="name">license.txt</field>
+               <field name="format">text/plain</field>
+               <field name="size">8917</field>
+               <field name="url">https://www.theseus.fi/bitstreams/da1f81c0-b712-4770-aaf6-7dcadb686989/download</field>
+               <field name="checksum">0f9181bf218ecea79543bff6b2980e93</field>
+               <field name="checksumAlgorithm">MD5</field>
+               <field name="sid">1</field>
+               <field name="primary">false</field>
+               <element name="resourcePolicies">
+                  <element name="resourcePolicy">
+                     <field name="group">Anonymous</field>
+                     <field name="user"/>
+                     <field name="action">READ</field>
+                  </element>
+               </element>
+            </element>
+         </element>
+      </element>
+      <element name="bundle">
+         <field name="name">ORIGINAL</field>
+         <element name="bitstreams">
+            <element name="bitstream">
+               <field name="name">Palonen_Jani.pdf</field>
+               <field name="format">application/pdf</field>
+               <field name="size">1020506</field>
+               <field name="url">https://www.theseus.fi/bitstreams/4aca5bfa-2bc6-44fc-ab01-ed518fc812de/download</field>
+               <field name="checksum">312e0dbc5f6eae791598ebed809f5361</field>
+               <field name="checksumAlgorithm">MD5</field>
+               <field name="sid">2</field>
+               <field name="primary">true</field>
+               <element name="resourcePolicies">
+                  <element name="resourcePolicy">
+                     <field name="group">Anonymous</field>
+                     <field name="user"/>
+                     <field name="action">READ</field>
+                  </element>
+               </element>
+            </element>
+         </element>
+      </element>
+      <element name="bundle">
+         <field name="name">TEXT</field>
+         <element name="bitstreams">
+            <element name="bitstream">
+               <field name="name">Palonen_Jani.pdf.txt</field>
+               <field name="description">Extracted text</field>
+               <field name="format">text/plain</field>
+               <field name="size">114018</field>
+               <field name="url">https://www.theseus.fi/bitstreams/97fdc5ba-a328-4653-9187-4fd114316df5/download</field>
+               <field name="checksum">483ca1debec3c5be6f1dcae5a9b058fa</field>
+               <field name="checksumAlgorithm">MD5</field>
+               <field name="sid">3</field>
+               <field name="primary">false</field>
+               <element name="resourcePolicies">
+                  <element name="resourcePolicy">
+                     <field name="group">Anonymous</field>
+                     <field name="user"/>
+                     <field name="action">READ</field>
+                  </element>
+               </element>
+            </element>
+         </element>
+      </element>
+   </element>
+   <element name="others">
+      <field name="handle">11111/301063</field>
+      <field name="identifier">oai:theseus.fi:11111/301063</field>
+      <field name="lastModifyDate">2026-11-03 13:56:08.486</field>
+      <element name="access-status">
+         <field name="value">open.access</field>
+      </element>
+      <element name="identifier">
+         <field name="url">https://www.theseus.fi/items/0000324a-308a-4c21-bd97-c6c262f61cb2</field>
+      </element>
+   </element>
+   <element name="repository">
+      <field name="url">https://www.theseus.fi</field>
+      <field name="name">theseus</field>
+      <field name="mail">kk-julkaisuarkistot@helsinki.fi</field>
+   </element>
+   <element name="license">
+      <field name="bin">PHA+PGI+VMOkc3PDpCBzb3BpbXVrc2Vzc2E8L2I+IDxvbD48bGk+PGk+VGVvczwvaT4gdGFya29pdHRhYSBvcGlubsOkeXRldHnDtnTDpCB0YWkgbXV1dGEgVGFsbGVudGFqYW4gdGVrZW3DpMOkIHRlb3N0YS48L2xpPiA8bGk+PGk+UGFsdmVsdTwvaT4gdGFya29pdHRhYSB2ZXJra29qdWxrYWlzdXBhbHZlbHVhLCBqb25rYSBrw6R5dHTDpGrDpHQgdm9pdmF0IHRhbGxlbnRhYSBzw6Roa8O2aXNlc3PDpCBtdW9kb3NzYSBvbGV2aWEgVGVva3NpYSB0aWV0b2thbnRhYW4uIFBhbHZlbHUganVsa2Fpc2VlIHRhbGxlbm5ldHV0IFRlb2tzZXQganVsa2lzZXNzYSB0aWV0b3Zlcmtvc3NhIHNla8OkIHPDpGlseXR0w6TDpCBuaWl0w6QgdGlldG9rYW5uYXNzYS48L2xpPiA8bGk+PGk+UGFsdmVsdW50YXJqb2FqYWxsYTwvaT4gdGFya29pdGV0YWFuIEFtbWF0dGlrb3JrZWFrb3VsdWplbiBSZWh0b3JpbmV1dm9zdG8gQXJlbmUgUnk6dMOkLCBzZW4gdG9pbWVrc2lhbm5vc3RhIHRhaSBzZXVyYWFqYW5hIFBhbHZlbHVhIHlsbMOkcGl0w6R2w6TDpCBrb2xtYXR0YSBvc2FwdW9sdGEuPC9saT4gPGxpPjxpPlRhbGxlbnRhamE8L2k+IG9uIGx1b25ub2xsaW5lbiBoZW5raWzDtiwgam9rYSBsw6RoZXR0w6TDpCBUZW9rc2VuIGphIHNpaWhlbiBsaWl0dHl2w6R0IHRpZWRvc3RvdCBzw6Roa8O2aXNlc3PDpCBtdW9kb3NzYSBQYWx2ZWx1dW4uPC9saT4gPGxpPjxpPlR1a2lqYWxsYTwvaT4gdGFya29pdGV0YWFuIFRlb2tzZW4gdGVrZW1pc3TDpCB0dWtlbnV0dGEgdGFpIGF2dXN0YW51dHRhIGx1b25ub2xsaXN0YSB0YWkgb2lrZXVzaGVua2lsw7bDpCAoZXNpbWVya2lrc2kgdHnDtm5hbnRhamFhIHRhaSBzw6TDpHRpw7Z0w6QpLjwvbGk+PC9vbD4gUGFsdmVsdXVuIHNhYSBsaXPDpHTDpCB2YWluIHRlb2tzaWEsIGpvbmthIG9pa2V1ZGVuaGFsdGlqYSBvbiBzZW4gc2FsbGludXQuIEvDpHl0dMOkasOkIG9uIHZhc3R1dXNzYSBtYWhkb2xsaXNlbiBrw6R5dHTDpGrDpGtvaHRhaXNlbiBrw6R5dHTDpGrDpHR1bm51a3NlbiBzYWxhc3NhcGlkb3N0YSBzZWvDpCBzaWxsw6QgdGFwYWh0dXZhc3RhIGvDpHl0w7ZzdMOkLiBQYWx2ZWx1bnRhcmpvYWphbGxhIGVpIG9sZSB2ZWx2b2xsaXN1dXR0YSBqdWxrYWlzdGEgVGFsbGVudGFqYW4gUGFsdmVsdXVuIHRhbGxlbnRhbWFhIFRlb3N0YSwgbWlrw6RsaSBzZSBvbiB0w6Rtw6RuIHNvcGltdWtzZW4sIGxhaW4gdGFpIGh5dsOkbiB0YXZhbiB2YXN0YWlzdGEuIFTDpGxsYWluZW4gc2lzw6RsdMO2IHZvaWRhYW4gcG9pc3RhYSBQYWx2ZWx1c3RhLlRhbGxlbnRhbWFsbGEgVGVva3NlbiBQYWx2ZWx1biBrYXV0dGEganVsa2Fpc3Vqw6RyamVzdGVsbcOkw6RuIFRhbGxlbnRhamEgdmFrdXV0dGFhIG9taXN0YXZhbnNhIHRla2lqw6Rub2lrZXVkZXQgVGVva3NlZW4gdGFpIHRvaW1pbWFsbGEgb2lrZXVkZW5vbWlzdGFqYW4gKHRhaSBUZW9rc2VuIG9sbGVzc2EgeWh0ZWlzdGVvcyBUZW9rc2VuIG9pa2V1ZGVub21pc3RhamllbikgdmFsdHV1dHRhbWFuYS4gVGFsbGVudGFqYSBvbiB2YXN0dXVzc2Egc2lpdMOkIGV0dMOkIG9uIGhhbmtraW51dCB0YXJ2aXR0YXZhdCBvaWtldWRldCBUZW9rc2VuLlRla2lqw6Rub2lrZXVkZXQgdGFsbGVubmV0dHV1biBUZW9rc2VlbiBzw6RpbHl2w6R0IG9pa2V1ZGVub21pc3RhamFsbGEuIFRhbGxlbnRhamEgYW50YWEgUGFsdmVsdW50YXJqb2FqYWxsZSBlaS15a3Npbm9tYWlzZW4sIHZhc3Rpa2tlZXR0b21hbiwgbWFhaWxtYW5sYWFqdWlzZW4gamEgdGVraWrDpG5vaWtldWRlbiBrZXN0b2FqYW4ga2VzdMOkdsOkbiBsaXNlbnNzaW46IAo8b2w+PGxpPmEpIHNhYXR0YWEgdGFsbGV0ZXR0dSBUZW9zLCBzaWl0w6QgdGVodHkgdGlpdmlzdGVsbcOkIHNla8OkIHNpaWhlbiBsaWl0dHl2w6R0IG11dXQgdGllZG90IHlsZWlzw7ZuIHNhYXRhdmlsbGU7PC9saT48bGk+YikgdmFsbWlzdGFhIGthcHBhbGVpdGEgc2Vrw6Qgc8OkaGvDtmlzZXNzw6QgZXR0w6QgcHJpbnR0aW11b2Rvc3NhOzwvbGk+PGxpPmMpIG11dXR0YWEgVGVvcyB0b2lzZWVuIG11b3Rvb24gamEgZm9ybWFhdHRpaW4sIG1pa8OkbGkgc2Ugb24gUGFsdmVsdW4ga2FubmFsdGEgdGFya29pdHVrc2VubXVrYWlzdGEgc2Vrw6Q7PC9saT48bGk+ZCkgdGFsbGVudGFhIFRlb3MgUGFsdmVsdW4gc8OkaGvDtmlzaWluIGtva29lbG1paW4uPC9saT48L29sPgpNaWvDpGxpIFR1a2lqYSBvbiBhdnVzdGFudXQgVGVva3NlbiBsdW9taXN0YSwgVGFsbGVudGFqYW4gdHVsZWUgdmFybWlzdHVhLCBldHTDpCBUZW9zIHZvaWRhYW4ganVsa2Fpc3RhIFBhbHZlbHVuIGthdXR0YS4gVHVraWphbiBuaW1lbiBrw6R5dHTDtiBUZW9rc2VuIHlodGV5ZGVzc8OkIHR1bGVlIHRhcGFodHVhIFR1a2lqYW4gc3Vvc3R1bXVrc2VsbGEuUGFsdmVsdW50YXJqb2FqYSBpbG1vaXR0YWEgdGFsbGVubmV0dW4gVGVva3NlbiB5aHRleWRlc3PDpCB0ZWtpasOkbiBuaW1lbiBzZWvDpCBtdXV0IHRpZWRvdCwgam90a2EgVGFsbGVudGFqYSBvbiBpbG1vaXR0YW51dCB0YWxsZW5udWtzZW4geWh0ZXlkZXNzw6QuIFRhbGxlbnRhamEgZWkgcMOkw6RzZSBtdXV0dGFtYWFuIFRlb2tzZW4gdGFsbGVubnVrc2VuIHlodGV5ZGVzc8OkIHRhbGxlbm5ldHR1amEgdGlldG9qYSBqw6Rsa2lrw6R0ZWVuIGlsbWFuIFBhbHZlbHVudGFyam9hamFuIG15w7Z0w6R2YWlrdXR1c3RhLiBQYWx2ZWx1biBrYXV0dGEgdGFyam90dXQgdGVva3NldCBqYSBuaWl0w6Qga29za2V2YXQgdGllZG90IG11b2Rvc3RhdmF0IGhlbmtpbMO2cmVraXN0ZXJpbi4gUmVraXN0ZXJpw6Qga29za2V2YSB0aWV0b3N1b2phaWxtb2l0dXMgb24gbsOkaHTDpHZpc3PDpCBJbnRlcm5ldGlzc8OkIG9zb2l0dGVlc3NhOjxhIGhyZWY9Imh0dHA6Ly93d3cuYXJlbmUuZmkvd3AtY29udGVudC91cGxvYWRzL1JhcG9ydGl0LzIwMTgvVGhlc2V1c3RpZXRvc3VvamFpbG1vaXR1czIwMTgucGRmIj5odHRwOi8vd3d3LmFyZW5lLmZpL3dwLWNvbnRlbnQvdXBsb2Fkcy9SYXBvcnRpdC8yMDE4L1RoZXNldXN0aWV0b3N1b2phaWxtb2l0dXMyMDE4LnBkZjwvYT48L3A+Cgo8cCBpZD0ic3ZlbnNrYSI+PGI+SSBkZXR0YSBhdnRhbCBhdnNlciBtYW4gbWVkPC9iPiA8b2w+PGxpPjxpPlZlcms8L2k+IGV0dCBleGFtZW5zYXJiZXRlIGVsbGVyIGFubmF0IHZlcmsgc29tIEFudsOkbmRhcmUgaGFyIGZyYW1zdMOkbGx0LjwvbGk+IDxsaT48aT5UasOkbnN0PC9pPiBlbiB3ZWJicHVibGlrYXRpb25zdGrDpG5zdCB2YXJzIGFudsOkbmRhcmUga2FuIHNwYXJhIHNpbmEgdmVyayBpIGVuIGRhdGFiYXMuIFRqw6Ruc3RlbiBwdWJsaWNlcmFyIHNwYXJhZGUgdmVyayBpIGV0dCBvZmZlbnRsaWd0IGRhdGFuw6R0IG9jaCBzcGFyYXIgZGVtIGkgZW4gZGF0YWJhcy48L2xpPiA8bGk+PGk+U2VydmljZXByb2R1Y2VudDwvaT4gQXJlbmUgcmYuLCByw6VkZXQgZsO2ciB5cmtlc2jDtmdza29sb3JuYXMgcmVrdG9yZXIsIG9jaCBkZW4gdHJlZGplIHBhcnQgc29tIGFkbWluaXN0cmVyYXIgVGrDpG5zdGVuIG1lZCBBcmVuZXMgdGlsbHN0w6VuZC48L2xpPiA8bGk+PGk+QW52w6RuZGFyZTwvaT4gZGVuIGZ5c2lza2EgcGVyc29uIHNvbSBza2lja2FyIGV0dCB2ZXJrIG1lZCBiaWZvZ2FkZSBmaWxlciBpIGVsZWt0cm9uaXNrIGZvcm0gdGlsbCBUasOkbnN0ZW4uPC9saT4gPGxpPjxpPlVwcGRyYWdzZ2l2YXJlPC9pPiBlbiBmeXNpc2sgZWxsZXIganVyaWRpc2sgcGVyc29uIHNvbSBoYXIgZ2V0dCBzdMO2ZCBmw7ZyIGV0dCB2ZXJrLCBpIHN5bm5lcmhldCBldHQgZXhhbWVuc2FyYmV0ZSAodC5leC4gYXJiZXRzZ2l2YXJlIGVsbGVyIHN0aWZ0ZWxzZSkuPC9saT48L29sPiBJIFRqw6Ruc3RlbiBmw6VyIG1hbiBlbmRhc3QgcmVnaXN0cmVyYSBtYXRlcmlhbCBtZWQgcsOkdHRzaW5uZWhhdmFyZW5zIHRpbGxzdMOlbmQuIERldCBwZXJzb25saWdhIGzDtnNlbm9yZGV0IG9jaCBhbnbDpG5kYXJuYW1uZXQgw6RyIHNla3JldGVzc2JlbGFndCBvY2ggZsOlciBlbmRhc3QgYW52w6RuZGFzIGF2IGRlbiByZWdpc3RyZXJhZGUgQW52w6RuZGFyZW4uIFNlcnZpY2Vwcm9kdWNlbnRlbiDDpHIgaW50ZSBza3lsZGlnIGF0dCBwdWJsaWNlcmEgZXR0IHZlcmsgc29tIEFudsOkbmRhcmVuIGhhciByZWdpc3RyZXJhdCBpIFRqw6Ruc3Rlbiwgb20gYXJiZXRldCBzdHJpZGVyIG1vdCBkZXR0YSBhdnRhbCwgbGFnIGVsbGVyIGdvZCBzZWQuIFPDpWRhbnQgbWF0ZXJpYWwga2FuIGF2bMOkZ3NuYXMgZnLDpW4gVGrDpG5zdGVuLkdlbm9tIGF0dCBzcGFyYSBldHQgdmVyayBpIHB1Ymxpa2F0aW9uc3N5c3RlbWV0IHZpYSBUasOkbnN0ZW4gaW50eWdhciBBbnbDpG5kYXJlbiBhdHQgaGFuL2hvbiBpbm5laGFyIHVwcGhvdnNyw6R0dGVuIHRpbGwgdmVya2V0IGVsbGVyIGF0dCBoYW4vaG9uIGhhciBmdWxsbWFrdCBhdiByw6R0dHNpbm5laGF2YXJlbiAoZWxsZXIgZMOlIHZlcmtldCBoYXIgZmxlcmEgdXBwaG92c23DpG4sIGF2IHNhbXRsaWdhIHLDpHR0c2lubmVoYXZhcmUpIGF0dCByZWdpc3RyZXJhIHZlcmtldC5Sw6R0dHNpbm5laGF2YXJlbiBiaWJlaMOlbGxlciB1cHBob3ZzcsOkdHRlbiB0aWxsIGRldCBzcGFyYWRlIHZlcmtldC4gQW52w6RuZGFyZW4gZ2VyIFNlcnZpY2Vwcm9kdWNlbnRlbiBlbiBpY2tlLWV4a2x1c2l2LCB2ZWRlcmxhZ3NmcmksIGdsb2JhbCBsaWNlbnMsIHNvbSDDpHIgaSBrcmFmdCBsaWthIGzDpG5nZSBzb20gdXBwaG92c3LDpHR0ZW4uIERlbm5hIGxpY2VucyBpbm5lYsOkciBhdHQgU2VydmljZXByb2R1Y2VudGVuIGbDpXI6IAo8b2w+PGxpPmEpCWfDtnJhIGRldCBzcGFyYWRlIHZlcmtldCwgZGVzcyBzYW1tYW5kcmFnIHNhbXQgYW5uYW4gaW5mb3JtYXRpb24gaSBhbmtueXRuaW5nIHRpbGwgdmVya2V0IHRpbGxnw6RuZ2xpZ3QgZsO2ciBhbGxtw6RuaGV0ZW4sPC9saT48bGk+YikJZnJhbXN0w6RsbGEgZXhlbXBsYXIgaSBzw6V2w6RsIGVsZWt0cm9uaXNrIHNvbSB0cnlja3QgZm9ybSw8L2xpPjxsaT5jKQlrb252ZXJ0ZXJhIHZlcmtldCB0aWxsIGV0dCBhbm5hdCBmb3JtYXQsIGlmYWxsIGRldHRhIG1lZCB0YW5rZSBww6UgVGrDpG5zdGVuIMOkciDDpG5kYW3DpWxzZW5saWd0LCBzYW10PC9saT48bGk+ZCkJc3BhcmEgdmVya2V0IGkgVGrDpG5zdGVucyBlbGVrdHJvbmlza2Egc2FtbGluZ2FyLjwvbGk+PC9vbD5PbSBlbiB1dG9tc3TDpWVuZGUgcGFydCAoVXBwZHJhZ3NnaXZhcmUpLCBoYXIgZ2V0dCBzdMO2ZCBmw7ZyIGV0dCBleGFtZW5zYXJiZXRlLCBza2FsbCBBbnbDpG5kYXJlbiBmw7Zyc8Oka3JhIHNpZyBvbSBhdHQgdmVya2V0IGbDpXIgcHVibGljZXJhcyB2aWEgVGrDpG5zdGVuLiBVcHBkcmFnc2dpdmFyZXMgbmFtbiBmw6VyIGFudsOkbmRhcyBpIGFuc2x1dG5pbmcgdGlsbCBleGFtZW5zYXJiZXRldCBlbmRhc3Qgb20gVXBwZHJhZ3NnaXZhcmUgaSBmcsOlZ2EgZ2V0dCBzaXR0IHNhbXR5Y2tlIHRpbGwgZGV0dGEuSSBhbnNsdXRuaW5nIHRpbGwgdmVya2V0IHVwcGdlciBTZXJ2aWNlcHJvZHVjZW50ZW4gdXBwaG92c21hbm5lbnMgbmFtbiBzYW10IGFuZHJhIHVwcGdpZnRlciBzb20gQW52w6RuZGFyZW4gaGFyIGdldHQgZMOlIHZlcmtldCByZWdpc3RyZXJhZGVzLiBBbnbDpG5kYXJlbiBrYW4gaW50ZSBpIGVmdGVyaGFuZCDDpG5kcmEgZGUgdXBwZ2lmdGVyIHNvbSBoYW4vaG9uIHVwcGdhdiB1dGFuIFNlcnZpY2Vwcm9kdWNlbnRlbnMgbWVkZ2l2YW5kZS5EZSB2ZXJrIHNvbSDDpHIgbGFncmFkZSBpIG7DpHRiaWJsaW90ZWtldCBvY2ggdXBwZ2lmdGVybmEgb20gZGVzc2EgYmlsZGFyIGV0dCBwZXJzb25yZWdpc3Rlci4gUmVnaXN0ZXJiZXNrcml2bmluZ2VuIGZpbm5zIHDDpSBJbnRlcm5ldCB1bmRlciBhZHJlc3NlbjogPGEgaHJlZj0iaHR0cDovL3d3dy5hcmVuZS5maS93cC1jb250ZW50L3VwbG9hZHMvUmFwb3J0aXQvMjAxOC9UaGVzZXVzRGF0YXNreWRkc21lZGRlbGFuZGUucGRmIj5odHRwOi8vd3d3LmFyZW5lLmZpL3dwLWNvbnRlbnQvdXBsb2Fkcy9SYXBvcnRpdC8yMDE4L1RoZXNldXNEYXRhc2t5ZGRzbWVkZGVsYW5kZS5wZGY8L2E+PC9wPgoKPHAgaWQ9ImVuZ2xpc2giPjxiPkluIHRoaXMgYWdyZWVtZW50LCA8L2I+PG9sPjxsaT48aT5Xb3JrPC9pPiByZWZlcnMgdG8gYW4gYWNhZGVtaWMgdGhlc2VzIG9yIG90aGVyIHdvcmsgY3JlYXRlZCBieSB0aGUgVXNlci48L2xpPiA8bGk+PGk+U2VydmljZTwvaT4gcmVmZXJzIHRvIGFuIG9ubGluZSBwdWJsaXNoaW5nIHNlcnZpY2Ugd2hlcmUgVXNlcnMgY2FuIHN1Ym1pdCBXb3JrcyB0byBhbiBvbmxpbmUgYWNjZXNzaWJsZSBkYXRhYmFzZS4gVGhlIFNlcnZpY2Ugd2lsbCBwdWJsaXNoIHRoZSBzdWJtaXR0ZWQgd29ya3MgaW4gYSBwdWJsaWMgbmV0d29yayBhbmQgc3RvcmUgdGhlbSBpbiBhIGRhdGFiYXNlLjwvbGk+IDxsaT48aT5TZXJ2aWNlIHByb3ZpZGVyPC9pPiByZWZlcnMgdG8gQW1tYXR0aWtvcmtlYWtvdWx1amVuIFJlaHRvcmluZXV2b3N0byBBcmVuZSBSeSwgYW5kIHRoaXJkIHBhcnRpZXMgYW5kIHN1Y2Nlc3NvcnMgd2hvIGFyZSBwcm92aWRpbmcgdGhlIFNlcnZpY2UuPC9saT4gPGxpPjxpPlVzZXI8L2k+IGlzIGEgbmF0dXJhbCBwZXJzb24gd2hvIHN1Ym1pdHMgaGlzL2hlciBhY2FkZW1pYyB0aGVzZXMgYW5kIGF0dGFjaGVkIGZpbGVzIGluIGVsZWN0cm9uaWMgZm9ybSB0byB0aGUgU2VydmljZS48L2xpPiA8bGk+PGk+U3BvbnNvcjwvaT4gcmVmZXJzIHRvIGEgbmF0dXJhbCBvciBsZWdhbCBwZXJzb24gd2hvIGhhcyBwcm92aWRlZCBzdXBwb3J0IGZvciB0aGUgV29yayAoc3VjaCBhcyBhbiBlbXBsb3llciBvciBmb3VuZGF0aW9uKS48L2xpPjwvb2w+IFNlcnZpY2UgbWF5IG9ubHkgYmUgdXNlZCB0byBzdG9yZSBjb250ZW50IHdpdGggdGhlIGNvcHlyaWdodCBob2xkZXLigJlzIHBlcm1pc3Npb24uIFVzZXIgaXMgcmVzcG9uc2libGUgZm9yIG1haW50YWluaW5nIHRoZSBjb25maWRlbnRpYWxpdHkgb2YgYWNjb3VudCBwYXNzd29yZHMgYW5kIGxpYWJsZSBmb3IgYWxsIHVzZSBvZiBzdWNoIGlkZW50aWZpZXJzLiBTZXJ2aWNlIHByb3ZpZGVyIGlzIG5vdCBvYmxpZ2VkIHRvIHB1Ymxpc2ggY29udGVudCBzdWJtaXR0ZWQgYnkgVXNlcnMgaWYgdGhpcyB3b3VsZCB2aW9sYXRlIHRoaXMgYWdyZWVtZW50LCB0aGUgbGF3IG9yIGdvb2QgcHJhY3RpY2UuIFN1Y2ggY29udGVudCBtYXkgYmUgcmVtb3ZlZCBmcm9tIHRoZSBTZXJ2aWNlLkJ5IHN1Ym1pdHRpbmcgYSBXb3JrIHRocm91Z2ggdGhlIFNlcnZpY2UgaW50byB0aGUgcHVibGlzaGluZyBzeXN0ZW0sIFVzZXIgcmVwcmVzZW50cyBhbmQgd2FycmFudHMgdGhhdCBoZS9zaGUgaG9sZHMgY29weXJpZ2h0IHRvIHRoZSBXb3JrIG9yIGlzIGF1dGhvcmlzZWQgYnkgdGhlIGNvcHlyaWdodCBob2xkZXIgKGluIGNhc2Ugb2YgYSBqb2ludCB3b3JrLCB0aGUgY29weXJpZ2h0IGhvbGRlcnMpLiAgVXNlciBpcyByZXNwb25zaWJsZSBvZiBjbGVhcmluZyB0aGUgbmVjZXNzYXJ5IHJpZ2h0cyBmb3IgdGhlIFdvcmsuVGhlIGNvcHlyaWdodCBob2xkZXIgd2lsbCByZXRhaW4gY29weXJpZ2h0IHRvIHRoZSBzdWJtaXR0ZWQgV29yay4gVXNlciBncmFudHMgdGhlIFNlcnZpY2UgcHJvdmlkZXIgYSBub24tZXhjbHVzaXZlLCBncmF0dWl0b3VzIGFuZCB3b3JsZHdpZGUgbGljZW5jZSB2YWxpZCBmb3IgdGhlIGR1cmF0aW9uIG9mIGNvcHlyaWdodCBwcm90ZWN0aW9uIHRvIAo8b2w+PGxpPmEpCW1ha2UgdGhlIHN1Ym1pdHRlZCBXb3JrLCBhbiBhYnN0cmFjdCBtYWRlIG9mIGl0IGFuZCBvdGhlciByZWxhdGVkIGluZm9ybWF0aW9uIGF2YWlsYWJsZSB0byB0aGUgcHVibGljLDwvbGk+PGxpPmIpCW1ha2UgY29waWVzIG9mIHRoZSB3b3JrIGluIGVsZWN0cm9uaWMgYXMgd2VsbCBhcyBwcmludGVkIGZvcm1hdCw8L2xpPjxsaT5jKQljb252ZXJ0IHRoZSB3b3JrIGludG8gYW5vdGhlciBtZWRpYSBvciBmb3JtYXQgaWYgdGhpcyBpcyBhcHByb3ByaWF0ZSBmcm9tIHRoZSBTZXJ2aWNl4oCZcyB2aWV3cG9pbnQ7IGFuZDwvbGk+PGxpPj5kKQlzdG9yZSB0aGUgd29yayBpbiB0aGUgU2VydmljZeKAmXMgZWxlY3Ryb25pYyBhcmNoaXZlcy48L2xpPjwvb2w+SWYgYSBTcG9uc29yIGhhcyBwcm92aWRlZCBzdXBwb3J0IGZvciB0aGUgY3JlYXRpb24gb2YgdGhlIHdvcmssIHRoZSBVc2VyIG11c3QgdmVyaWZ5IHRoYXQgdGhlIHdvcmsgY2FuIGJlIHB1Ymxpc2hlZCB0aHJvdWdoIHRoZSBTZXJ2aWNlLiBUaGUgU3BvbnNvcuKAmXMgbmFtZSBtYXkgbm90IGJlIHVzZWQgaW4gY29ubmVjdGlvbiB3aXRoIHRoZSB3b3JrIHdpdGhvdXQgdGhlIFNwb25zb3LigJlzIGNvbnNlbnQuSW4gY29ubmVjdGlvbiB3aXRoIHRoZSBzdG9yZWQgd29yaywgdGhlIFNlcnZpY2UgcHJvdmlkZXIgd2lsbCBkaXNjbG9zZSB0aGUgYXV0aG9y4oCZcyBuYW1lIGFuZCBvdGhlciBpbmZvcm1hdGlvbiBwcm92aWRlZCBieSB0aGUgVXNlciB3aXRoIHRoZSBzdWJtaXNzaW9uLiBUaGUgVXNlciBpcyBub3QgYWxsb3dlZCB0byBzdWJzZXF1ZW50bHkgY2hhbmdlIHRoZSBpbmZvcm1hdGlvbiBzdG9yZWQgd2l0aCB0aGUgc3VibWlzc2lvbi5UaGUgd29ya3MgY29udGFpbmVkIGluIHRoZSBTZXJ2aWNlIGFuZCB0aGUgaW5mb3JtYXRpb24gcmVsYXRlZCB0byB0aGVtIGNvbnN0aXR1dGVzIGEgcGVyc29uYWwgZGF0YSBmaWxlLiBUaGUgYXNzb2NpYXRlZCBkZXNjcmlwdGlvbiBvZiBmaWxlIGlzIGF2YWlsYWJsZSBvbiB0aGUgSW50ZXJuZXQgYXQ6IDxhIGhyZWY9Imh0dHA6Ly93d3cuYXJlbmUuZmkvd3AtY29udGVudC91cGxvYWRzL1JhcG9ydGl0LzIwMTgvVGhlc2V1c1ByaXZhY3lub3RpY2UucGRmIj5odHRwOi8vd3d3LmFyZW5lLmZpL3dwLWNvbnRlbnQvdXBsb2Fkcy9SYXBvcnRpdC8yMDE4L1RoZXNldXNQcml2YWN5bm90aWNlLnBkZjwvYT48L3A+Cg==</field>
+   </element>
+</metadata></metadata></record></GetRecord></OAI-PMH>

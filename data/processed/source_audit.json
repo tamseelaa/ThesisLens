@@ -1,0 +1,36 @@
+{
+  "source": "Theseus",
+  "protocol": "OAI-PMH",
+  "endpoint": "https://www.theseus.fi/server/oai/request",
+  "supported_formats": [
+    "kk",
+    "bofcore",
+    "didl",
+    "mods",
+    "ore",
+    "mets",
+    "xoai",
+    "dim",
+    "qdc_kk",
+    "rioxx",
+    "uketd_dc",
+    "qdc",
+    "qdc_finna",
+    "oai_dc",
+    "rdf",
+    "marc",
+    "etdms"
+  ],
+  "metadata_prefix": "oai_dc",
+  "metropolia_sets": [
+    {
+      "setSpec": "com_11111_52070",
+      "setName": "fi=Metropolia Ammattikorkeakoulu|sv=Metropolia University of Applied Sciences|en=Metropolia University of Applied Sciences|"
+    }
+  ],
+  "metropolia_set": "com_11111_52070",
+  "verified_at": "2026-11-28",
+  "records_tested": 100,
+  "pagination_works": true,
+  "get_record_works": true
+}

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?><?xml-stylesheet type="text/xsl" href="static/style.xsl"?><OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd"><responseDate>2026-11-28T21:50:28Z</responseDate><request verb="Identify">https://www.theseus.fi/server/oai/request</request><Identify><repositoryName>Theseus</repositoryName><baseURL>https://www.theseus.fi/server/oai/request</baseURL><protocolVersion>2.0</protocolVersion><adminEmail>kk-julkaisuarkistot@helsinki.fi</adminEmail><earliestDatestamp>2005-04-08T12:17:42Z</earliestDatestamp><deletedRecord>transient</deletedRecord><granularity>YYYY-MM-DDThh:mm:ssZ</granularity><description><oai-identifier xmlns="http://www.openarchives.org/OAI/2.0/oai-identifier" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai-identifier http://www.openarchives.org/OAI/2.0/oai-identifier.xsd">
+<scheme>oai</scheme>
+<repositoryIdentifier>theseus.fi</repositoryIdentifier>
+<delimiter>:</delimiter>
+<sampleIdentifier>oai:theseus.fi:11111/1234</sampleIdentifier>
+</oai-identifier></description></Identify></OAI-PMH>
