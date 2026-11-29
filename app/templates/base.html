@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ThesisLens for Metropolia{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">Metropolia</span>
+        <a href="{{ url_for('main.explorer') }}" class="brand-name">ThesisLens</a>
+      </div>
+      <nav class="nav-links">
+        <a href="{{ url_for('main.explorer') }}" class="nav-link active">Research Explorer</a>
+        <span class="nav-link disabled" title="Coming in Day 3–4">Research Analysis</span>
+        <span class="nav-link disabled" title="Coming in Day 5">Evaluation</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      ThesisLens · Evidence-grounded Metropolia thesis intelligence (Theseus OAI-PMH <code>xoai</code>)
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

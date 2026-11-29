@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% block title %}Research Explorer · ThesisLens{% endblock %}
+
+{% block content %}
+<section class="status-strip" aria-label="Dataset status">
+  <div class="stat-pill">
+    <span class="stat-label">Indexed Theses</span>
+    <strong class="stat-value">{{ status.total_theses }}</strong>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">Topic Clusters</span>
+    <strong class="stat-value">{{ status.total_clusters }}</strong>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">Last Harvest</span>
+    <strong class="stat-value">
+      {% if status.last_harvest and status.last_harvest.finished_at %}
+        {{ status.last_harvest.finished_at[:10] }}
+      {% else %}
+        Not harvested
+      {% endif %}
+    </strong>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">Embeddings</span>
+    <strong class="stat-value">{{ status.embedding_model }}</strong>
+  </div>
+  <div class="stat-pill">
+    <span class="stat-label">Local LLM</span>
+    <strong class="stat-value">{{ status.llm_provider }}</strong>
+  </div>
+</section>
+
+<section class="search-panel card">
+  <h1>Explore Metropolia Theses</h1>
+  <p class="subtitle">
+    Hybrid semantic + lexical search across Finnish and English Metropolia theses from Theseus.fi.
+  </p>
+
+  <form id="search-form" class="search-form">
+    <input
+      type="text"
+      id="query-input"
+      name="query"
+      placeholder="e.g., Predictive maintenance using Edge AI in smart buildings"
+      maxlength="500"
+      required
+    />
+    <button type="submit" id="search-btn">Search</button>
+  </form>
+
+  <div class="filters-row">
+    <label>
+      Year from
+      <select id="filter-year-from">
+        <option value="">Any</option>
+        {% for yr in status.years %}
+          <option value="{{ yr }}">{{ yr }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Year to
+      <select id="filter-year-to">
+        <option value="">Any</option>
+        {% for yr in status.years %}
+          <option value="{{ yr }}">{{ yr }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Language
+      <select id="filter-language">
+        <option value="all">All</option>
+        {% for lang in status.languages %}
+          <option value="{{ lang }}">{{ lang }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Cluster
+      <select id="filter-cluster">
+        <option value="all">All clusters</option>
+      </select>
+    </label>
+  </div>
+</section>
+
+<section class="explorer-grid">
+  <div class="card map-card">
+    <div class="card-header">
+      <h2>2D Research Topic Map</h2>
+      <span id="map-meta" class="muted">Loading map…</span>
+    </div>
+    <div id="research-map" class="plotly-box"></div>
+    <p class="map-note muted">
+      Note: 2D UMAP coordinates visualize semantic similarity for exploration; click any point to inspect thesis details.
+    </p>
+  </div>
+
+  <div class="card results-card">
+    <div class="card-header">
+      <h2>Related Theses</h2>
+      <span id="results-meta" class="muted">Enter a query to search</span>
+    </div>
+    <div id="results-list" class="results-list">
+      <div class="empty-state">
+        Enter a research topic or keyword above to search indexed Metropolia theses.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="thesis-modal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-content card">
+    <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+    <h3 id="modal-title"></h3>
+    <div id="modal-meta" class="muted"></div>
+    <p id="modal-abstract" class="modal-abstract"></p>
+    <div id="modal-tags" class="tag-row"></div>
+    <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
+      Open original record on Theseus.fi &rarr;
+    </a>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/research-map.js') }}"></script>
+<script src="{{ url_for('static', filename='js/explorer.js') }}"></script>
+{% endblock %}

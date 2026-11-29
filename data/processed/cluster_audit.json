@@ -1,0 +1,92 @@
+{
+  "total_clustered": 1250,
+  "n_clusters": 8,
+  "method": "umap",
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "label": "Musiikki · Musiikin Tutkinto-Ohjelma · Elokuvan Ja Television Tutkinto-Ohjelma",
+      "count": 131,
+      "languages": {
+        "fin": 128,
+        "eng": 3
+      },
+      "top_language_share": 0.977
+    },
+    {
+      "cluster_id": 1,
+      "label": "Sosiaalialan Tutkinto-Ohjelma · Varhaiskasvatus · Toimintaterapia",
+      "count": 148,
+      "languages": {
+        "fin": 142,
+        "eng": 6
+      },
+      "top_language_share": 0.959
+    },
+    {
+      "cluster_id": 2,
+      "label": "Hoitotyö · Sairaanhoitotyön Tutkinto-Ohjelma · Ensihoito",
+      "count": 169,
+      "languages": {
+        "fin": 167,
+        "eng": 2
+      },
+      "top_language_share": 0.988
+    },
+    {
+      "cluster_id": 3,
+      "label": "Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka · Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma",
+      "count": 126,
+      "languages": {
+        "fin": 116,
+        "eng": 10
+      },
+      "top_language_share": 0.921
+    },
+    {
+      "cluster_id": 4,
+      "label": "Liiketalouden Tutkinto-Ohjelma · Kehittäminen · Markkinointi",
+      "count": 139,
+      "languages": {
+        "fin": 138,
+        "eng": 1
+      },
+      "top_language_share": 0.993
+    },
+    {
+      "cluster_id": 5,
+      "label": "Rakennustekniikan Tutkinto-Ohjelma · Talotekniikan Tutkinto-Ohjelma · Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma",
+      "count": 188,
+      "languages": {
+        "fin": 188
+      },
+      "top_language_share": 1.0
+    },
+    {
+      "cluster_id": 6,
+      "label": "Talotekniikka · Mediatekniikka · Sähkötekniikka",
+      "count": 197,
+      "languages": {
+        "fin": 177,
+        "eng": 20
+      },
+      "top_language_share": 0.898
+    },
+    {
+      "cluster_id": 7,
+      "label": "Degree Programme In International Business And Logistics · Degree Programme In Information Technology · Marketing",
+      "count": 152,
+      "languages": {
+        "eng": 148,
+        "fin": 3,
+        "fra": 1
+      },
+      "top_language_share": 0.974
+    }
+  ],
+  "language_audit": {
+    "clusters_with_85pct_single_language": 8,
+    "total_clusters": 8,
+    "note": "Check whether Finnish and English theses separate by language vs. topic."
+  }
+}

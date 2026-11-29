@@ -40,7 +40,53 @@ CREATE TABLE IF NOT EXISTS harvest_runs (
     status TEXT NOT NULL DEFAULT 'running',
     error_message TEXT NOT NULL DEFAULT ''
 );
+
+CREATE TABLE IF NOT EXISTS embeddings (
+    thesis_id INTEGER PRIMARY KEY,
+    model_name TEXT NOT NULL,
+    dimension INTEGER NOT NULL,
+    embedding BLOB NOT NULL,
+    text_hash TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (thesis_id) REFERENCES theses(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS thesis_clusters (
+    thesis_id INTEGER PRIMARY KEY,
+    cluster_id INTEGER NOT NULL,
+    cluster_label TEXT NOT NULL DEFAULT '',
+    x REAL NOT NULL,
+    y REAL NOT NULL,
+    method TEXT NOT NULL DEFAULT 'umap',
+    updated_at TEXT NOT NULL,
+    FOREIGN KEY (thesis_id) REFERENCES theses(id) ON DELETE CASCADE
+);
+
+CREATE VIRTUAL TABLE IF NOT EXISTS theses_fts USING fts5(
+    thesis_id UNINDEXED,
+    title,
+    abstract,
+    keywords,
+    subject,
+    degree_program,
+    tokenize='unicode61'
+);
 """
+
+
+def rebuild_fts_index(conn: sqlite3.Connection) -> int:
+    """Rebuild the FTS5 lexical search index from active thesis records."""
+    conn.execute("DELETE FROM theses_fts")
+    conn.execute(
+        """
+        INSERT INTO theses_fts (thesis_id, title, abstract, keywords, subject, degree_program)
+        SELECT id, title, abstract, keywords, subject, degree_program
+        FROM theses
+        WHERE deleted = 0
+        """
+    )
+    conn.commit()
+    return int(conn.execute("SELECT COUNT(*) FROM theses_fts").fetchone()[0])
 
 
 def get_connection(db_path: str | Path) -> sqlite3.Connection:
