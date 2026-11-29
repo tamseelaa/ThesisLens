@@ -71,6 +71,18 @@ CREATE VIRTUAL TABLE IF NOT EXISTS theses_fts USING fts5(
     degree_program,
     tokenize='unicode61'
 );
+
+CREATE TABLE IF NOT EXISTS programmes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    school TEXT NOT NULL,
+    level TEXT NOT NULL,
+    description TEXT NOT NULL,
+    keywords TEXT NOT NULL DEFAULT '[]',
+    source_url TEXT NOT NULL,
+    last_verified TEXT NOT NULL
+);
 """
 
 

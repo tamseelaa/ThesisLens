@@ -682,3 +682,65 @@ code,
 .footer-sep {
   color: var(--border-strong);
 }
+
+/* Research Analysis Page */
+.hidden { display: none !important; }
+.panel-pad { padding: 18px 20px; }
+.sub-heading {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin: 16px 0 8px;
+}
+.stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.mini-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  background: var(--surface);
+}
+.mini-card p { margin: 4px 0 0; color: var(--ink-secondary); font-size: 12.5px; }
+.mini-card ul { margin: 6px 0 0; padding-left: 18px; color: var(--ink-secondary); font-size: 12.5px; }
+
+.evidence-strip { padding: 16px 20px; margin-bottom: 16px; }
+.evidence-badge-col { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ev-badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ev-strong { background: var(--success-bg); color: var(--success-ink); border: 1px solid #a7f3d0; }
+.ev-weak { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+.ev-insufficient { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+.evidence-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ev-metric { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.ev-rationale { margin: 10px 0 0; font-size: 12.5px; color: var(--ink-secondary); }
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.proposal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 960px) {
+  .analysis-grid { grid-template-columns: 1fr; }
+}
