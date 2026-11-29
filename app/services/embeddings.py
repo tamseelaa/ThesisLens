@@ -61,11 +61,19 @@ def compute_text_hash(text: str) -> str:
 
 
 def get_embedding_model(model_name: str = DEFAULT_EMBEDDING_MODEL) -> Any:
-    """Load and cache a SentenceTransformer model on CPU for predictable memory usage."""
+    """Load and cache a SentenceTransformer model on CPU, preferring local cache first."""
     if model_name not in _MODEL_CACHE:
         from sentence_transformers import SentenceTransformer
 
-        _MODEL_CACHE[model_name] = SentenceTransformer(model_name, device="cpu")
+        try:
+            from huggingface_hub import snapshot_download
+
+            local_path = snapshot_download(model_name, local_files_only=True)
+            _MODEL_CACHE[model_name] = SentenceTransformer(
+                local_path, device="cpu", local_files_only=True
+            )
+        except Exception:
+            _MODEL_CACHE[model_name] = SentenceTransformer(model_name, device="cpu")
     return _MODEL_CACHE[model_name]
 
 
