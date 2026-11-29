@@ -162,6 +162,8 @@ def find_programmes(
     query_encoder: Optional[Callable[[str, str], np.ndarray]] = None,
     passage_encoder: Optional[Callable[[list[str], str], np.ndarray]] = None,
     top_inferred: int = 3,
+    min_inferred_similarity: float = 0.80,
+    themes: Optional[list[str]] = None,
 ) -> dict[str, Any]:
     """Return direct metadata programme associations separately from inferred semantic matches."""
     direct_groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
@@ -198,16 +200,23 @@ def find_programmes(
         q_enc = query_encoder or encode_query
         p_enc = passage_encoder or encode_passages
 
+        combined_query = query.strip()
+        if themes:
+            combined_query = f"{combined_query} ({', '.join(themes[:5])})"
+
         prog_texts = [
             f"{p['name']} ({p['school']}): {p['description']} Keywords: {', '.join(json.loads(p['keywords'] or '[]'))}"
             for p in prog_rows
         ]
-        q_vec = q_enc(query, model_name)
+        q_vec = q_enc(combined_query, model_name)
         p_vecs = p_enc(prog_texts, model_name)
         sims = calculate_similarity(q_vec, p_vecs)
 
         ranked_idx = np.argsort(-sims)[:top_inferred]
         for idx in ranked_idx:
+            sim_val = float(sims[int(idx)])
+            if sim_val < min_inferred_similarity:
+                continue
             p = prog_rows[int(idx)]
             inferred_matches.append(
                 {
@@ -215,7 +224,7 @@ def find_programmes(
                     "school": p["school"],
                     "level": p["level"],
                     "match_type": "related (inferred)",
-                    "similarity": round(float(sims[int(idx)]), 4),
+                    "similarity": round(sim_val, 4),
                     "description": p["description"],
                     "source_url": p["source_url"],
                     "last_verified": p["last_verified"],

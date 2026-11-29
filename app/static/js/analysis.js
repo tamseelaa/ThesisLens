@@ -124,24 +124,83 @@
 
   function renderProposal(prop) {
     const box = document.getElementById("proposal-box");
+    const evPill = document.getElementById("proposal-ev-pill");
+    if (evPill) evPill.textContent = `Evidence: ${prop.evidence_level || "n/a"}`;
+
     const refsHtml = (prop.supporting_thesis_references || [])
       .map(
-        (r) =>
-          `<li><a class="btn-link" href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> (${esc(r.publication_date || "n/a")}, <code>${esc(r.oai_id)}</code>)</li>`
+        (r, idx) =>
+          `<li><span class="ref-num">[${idx + 1}]</span> <a class="btn-link" href="${esc(r.source_url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)}</a> <span class="meta-label">(${esc(r.publication_date || "n/a")}, <code>${esc(r.oai_id)}</code>)</span></li>`
       )
       .join("");
 
     box.innerHTML = `
-      <div class="mini-card"><strong>1. Research Title</strong><p>${esc(prop.research_title)}</p></div>
-      <div class="mini-card"><strong>2. Background</strong><p>${esc(prop.background)}</p></div>
-      <div class="mini-card"><strong>3. Observed Landscape</strong><p>${esc(prop.observed_research_landscape)}</p></div>
-      <div class="mini-card"><strong>4. Potential Opportunity</strong><p>${esc(prop.potential_research_opportunity)}</p></div>
-      <div class="mini-card"><strong>5. Research Question</strong><p>${esc(prop.research_question)}</p></div>
-      <div class="mini-card"><strong>6. Objectives</strong><ul>${(prop.objectives || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul></div>
-      <div class="mini-card"><strong>7. Suggested Methodology</strong><p>${esc(prop.suggested_methodology)}</p></div>
-      <div class="mini-card"><strong>8. Supporting References</strong><ul>${refsHtml || "<li>None</li>"}</ul></div>
-      <div class="mini-card"><strong>9. Limitations</strong><ul>${(prop.limitations || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>
+      <div class="prop-hero">
+        <div class="prop-section-label">1. Research Title</div>
+        <h3 class="prop-title">${esc(prop.research_title)}</h3>
+        <div class="prop-section-label" style="margin-top:12px;">2. Background</div>
+        <p class="prop-lede">${esc(prop.background)}</p>
+      </div>
+
+      <div class="prop-two-col">
+        <div class="prop-block">
+          <div class="prop-section-label">3. Observed Research Landscape</div>
+          <p>${esc(prop.observed_research_landscape)}</p>
+        </div>
+        <div class="prop-block prop-block-accent">
+          <div class="prop-section-label">4. Potential Research Opportunity</div>
+          <p>${esc(prop.potential_research_opportunity)}</p>
+        </div>
+      </div>
+
+      <div class="prop-rq-callout">
+        <div class="prop-section-label">5. Proposed Research Question</div>
+        <p class="prop-rq-text">${esc(prop.research_question)}</p>
+      </div>
+
+      <div class="prop-two-col">
+        <div class="prop-block">
+          <div class="prop-section-label">6. Objectives</div>
+          <ul>${(prop.objectives || []).map((o) => `<li>${esc(o)}</li>`).join("")}</ul>
+        </div>
+        <div class="prop-block">
+          <div class="prop-section-label">7. Suggested Methodology</div>
+          <p>${esc(prop.suggested_methodology)}</p>
+        </div>
+      </div>
+
+      <div class="prop-footer-grid">
+        <div class="prop-block">
+          <div class="prop-section-label">8. Supporting Thesis References</div>
+          <ol class="prop-refs">${refsHtml || "<li>None</li>"}</ol>
+        </div>
+        <div class="prop-block prop-limitations">
+          <div class="prop-section-label">9. Limitations &amp; Scope</div>
+          <ul>${(prop.limitations || []).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>
+        </div>
+      </div>
     `;
+
+    const copyBtn = document.getElementById("copy-proposal-btn");
+    if (copyBtn) {
+      copyBtn.onclick = async () => {
+        const text = [
+          `# ${prop.research_title}`,
+          `\n## Background\n${prop.background}`,
+          `\n## Research Question\n${prop.research_question}`,
+          `\n## Observed Landscape\n${prop.observed_research_landscape}`,
+          `\n## Potential Opportunity\n${prop.potential_research_opportunity}`,
+          `\n## Objectives\n${(prop.objectives || []).map((o) => `- ${o}`).join("\n")}`,
+          `\n## Suggested Methodology\n${prop.suggested_methodology}`,
+          `\n## Limitations\n${(prop.limitations || []).map((l) => `- ${l}`).join("\n")}`,
+        ].join("\n");
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => { copyBtn.textContent = "Copy brief"; }, 1800);
+        } catch (_) {}
+      };
+    }
   }
 
   form.addEventListener("submit", runAnalysis);

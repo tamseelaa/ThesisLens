@@ -41,8 +41,10 @@ def normalize_theme(raw_theme: str) -> str:
     if (
         "degree programme" in cleaned
         or "tutkinto-ohjelma" in cleaned
+        or "koulutusohjelma" in cleaned
         or "master's degree" in cleaned
         or "(in english)" in cleaned
+        or cleaned in {"opinnäytteet", "opinnäytetyöt", "opinnäytetyö", "theses", "thesis"}
     ):
         return ""
     return cleaned
@@ -220,7 +222,7 @@ def compute_evidence_indicators(
 
     years = sorted(
         int(str(t["publication_date"])[:4])
-        for t in theses
+        for t in supporting
         if t.get("publication_date") and str(t["publication_date"])[:4].isdigit()
     )
     year_min = years[0] if years else None
@@ -228,12 +230,16 @@ def compute_evidence_indicators(
     year_spread = (year_max - year_min) if (year_min is not None and year_max is not None) else 0
 
     completeness_scores = []
-    for t in theses:
+    for t in supporting:
         has_abs = 1 if (t.get("abstract") or "").strip() else 0
         has_kw = 1 if (_parse_list(t.get("keywords")) or _parse_list(t.get("subject"))) else 0
         has_prog = 1 if (t.get("degree_program") or "").strip() else 0
         completeness_scores.append((has_abs + has_kw + has_prog) / 3.0)
-    completeness_pct = round(100.0 * sum(completeness_scores) / len(completeness_scores), 1)
+    completeness_pct = (
+        round(100.0 * sum(completeness_scores) / len(completeness_scores), 1)
+        if completeness_scores
+        else 0.0
+    )
 
     fts_hits = sum(1 for t in theses[:10] if t.get("fts_matched"))
 

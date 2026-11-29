@@ -15,7 +15,7 @@ from app.services.embeddings import DEFAULT_EMBEDDING_MODEL, generate_and_store_
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build embeddings and 2D clusters for ThesisLens.")
-    parser.add_argument("--db", default="data/researchradar.db", help="SQLite database path.")
+    parser.add_argument("--db", default="data/thesislens.db", help="SQLite database path.")
     parser.add_argument("--model", default=DEFAULT_EMBEDDING_MODEL, help="SentenceTransformer model.")
     parser.add_argument("--clusters", type=int, default=8, help="Number of KMeans clusters.")
     args = parser.parse_args()

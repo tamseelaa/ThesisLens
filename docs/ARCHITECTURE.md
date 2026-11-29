@@ -7,7 +7,7 @@ API / Web:    Flask routes (thin controllers; no business logic in routes)
 Services:     oai_pmh -> metadata_parser -> normalizer -> ingestion
               embeddings -> retrieval -> clustering
               gap_analysis -> programmes -> grounding -> llm_provider -> evaluation
-Storage:      SQLite (data/researchradar.db)
+Storage:      SQLite (data/thesislens.db)
 Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11434)
 ```
 

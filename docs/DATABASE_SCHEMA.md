@@ -1,6 +1,6 @@
 # SQLite Database Schema & Operations
 
-Database file: `data/researchradar.db` (configured via `DATABASE_PATH`).
+Database file: `data/thesislens.db` (configured via `DATABASE_PATH`).
 
 ## Current Tables (Phase 1)
 

@@ -14,7 +14,7 @@ from app.services.ingestion import generate_quality_report, harvest_theses
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Harvest Metropolia theses from Theseus.")
-    parser.add_argument("--db", default="data/researchradar.db", help="SQLite database path.")
+    parser.add_argument("--db", default="data/thesislens.db", help="SQLite database path.")
     parser.add_argument(
         "--endpoint",
         default="https://www.theseus.fi/server/oai/request",

@@ -121,14 +121,18 @@
     </div>
   </section>
 
-  <section class="surface panel-pad" style="margin-top:16px;">
-    <div class="panel-header">
+  <section class="surface proposal-document" style="margin-top:16px;">
+    <div class="proposal-doc-header">
       <div>
+        <span class="proposal-kicker">Research Proposal Brief</span>
         <h2>Structured Proposal Template (Evidence Packet)</h2>
-        <p class="panel-subtitle">Deterministic 9-section skeleton ready for grounded LLM synthesis</p>
+      </div>
+      <div class="proposal-doc-actions">
+        <span id="proposal-ev-pill" class="count-pill">—</span>
+        <button type="button" id="copy-proposal-btn" class="btn-ghost">Copy brief</button>
       </div>
     </div>
-    <div id="proposal-box" class="proposal-grid"></div>
+    <div id="proposal-box" class="proposal-body"></div>
   </section>
 </div>
 {% endblock %}

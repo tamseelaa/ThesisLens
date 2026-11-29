@@ -51,11 +51,13 @@ def analyze():
                 "note": "Withheld: insufficient evidence in the indexed dataset to recommend degree programmes.",
             }
         else:
+            top_theme_names = [t["theme"] for t in analysis.get("themes", [])[:5]]
             programmes = find_programmes(
                 query=query,
                 related_theses=analysis["related_theses"],
                 db_path=db_path,
                 model_name=model_name,
+                themes=top_theme_names,
             )
     except ValueError as exc:
         return jsonify({"error": str(exc)}), 400

@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "dev-thesislens-secret")
-    DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "data" / "researchradar.db"))
+    DATABASE_PATH = os.getenv("DATABASE_PATH", str(BASE_DIR / "data" / "thesislens.db"))
     EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "intfloat/multilingual-e5-small")
     LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")
     OLLAMA_BASE_URL = os.getenv("OLLAMA_BASE_URL", "http://localhost:11434")
