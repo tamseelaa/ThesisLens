@@ -31,7 +31,7 @@ Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11
 - `app/services/gap_analysis.py`: Deterministic theme extraction (excluding degree-programme/meta-tag noise), pair co-occurrence intersection detection, side-by-side evidence indicators (`Strong`/`Weak`/`Insufficient`), noise withholding on `Insufficient`, and 9-section Proposal Brief skeleton.
 - `app/services/programmes.py`: Two-tier Degree-Programme Finder separating direct `degree_program` thesis metadata from curated `related (inferred)` semantic matches (`>= 0.80` similarity).
 - `app/services/llm_provider.py`: `LLMProvider` abstraction (`OllamaProvider` default, `APIProvider` requiring explicit consent, dynamic model discovery via `/api/tags`).
-- `app/services/grounding.py`: Evidence-packet builder, strict grounding + prompt-injection defense, JSON retry, server-side citation validation (`oai_id` -> SQLite `source_url`), and `Insufficient`/`Weak` refusal & qualification.
+- `app/services/grounding.py`: Evidence-packet builder, strict grounding + prompt-injection defense, JSON retry, server-side citation validation (`oai_id` -> SQLite `source_url`), verbatim-title guard, and `Insufficient`/`Weak` refusal & qualification.
 - `app/routes/research.py`: Serves `/analysis`, `POST /api/analyze`, `GET /api/providers`, and `POST /api/synthesize` with `analysis.html` and `analysis.js`.
 
 ## Key Engineering Rules

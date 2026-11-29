@@ -245,6 +245,15 @@ def synthesize_grounded_proposal(
         else "Grounded proposal synthesized from validated Theseus evidence."
     )
 
+    existing_titles = {
+        str(rec.get("title", "")).strip().lower()
+        for rec in packet["thesis_lookup"].values()
+        if rec.get("title")
+    }
+    raw_title = str(parsed_json.get("research_title") or "").strip()
+    if not raw_title or raw_title.lower() in existing_titles:
+        raw_title = f"Exploratory Research Direction: {packet['query']}"
+
     return {
         "status": status,
         "evidence_level": label,
@@ -254,7 +263,7 @@ def synthesize_grounded_proposal(
         "rejected_citations": rejected_citations,
         "message": message,
         "proposal": {
-            "research_title": str(parsed_json.get("research_title") or f"Exploratory Study: {packet['query']}"),
+            "research_title": raw_title,
             "background": str(parsed_json.get("background") or ""),
             "observed_research_landscape": str(parsed_json.get("observed_research_landscape") or ""),
             "potential_research_opportunity": str(parsed_json.get("potential_research_opportunity") or ""),
