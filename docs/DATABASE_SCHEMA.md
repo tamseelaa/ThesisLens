@@ -30,7 +30,27 @@ Audit log of every ingestion run:
 - `records_fetched`, `records_saved`, `records_skipped`, `records_deleted`, `failed_batches`
 - `status` (`running`, `completed`, `partial`, `empty`, `failed`), `error_message`
 
-## Planned Tables (Phase 2-5)
-- `embeddings`: `thesis_id`, `model_name`, `embedding` (BLOB), `text_hash`, `created_at`
+### `embeddings`
+Stores cached semantic vectors so unchanged records are never re-encoded:
+- `thesis_id` (`INTEGER PRIMARY KEY`, FK -> `theses.id`)
+- `model_name` (`TEXT NOT NULL`, e.g., `intfloat/multilingual-e5-small`)
+- `dimension` (`INTEGER NOT NULL`, `384`)
+- `embedding` (`BLOB NOT NULL`, float32 bytes)
+- `text_hash` (`TEXT NOT NULL`, SHA-256 of prepared passage text)
+- `created_at` (`TEXT NOT NULL`)
+
+### `thesis_clusters`
+Stores KMeans cluster assignments and 2D projection coordinates:
+- `thesis_id` (`INTEGER PRIMARY KEY`, FK -> `theses.id`)
+- `cluster_id` (`INTEGER NOT NULL`)
+- `cluster_label` (`TEXT NOT NULL`, generated via cross-cluster TF-IDF)
+- `x`, `y` (`REAL NOT NULL`, UMAP or PCA 2D coordinates)
+- `method` (`TEXT NOT NULL`, `'umap'`, `'pca'`, or `'single'`)
+- `updated_at` (`TEXT NOT NULL`)
+
+### `theses_fts`
+Virtual `FTS5` table (`unicode61` tokenizer) indexing `title`, `abstract`, `keywords`, `subject`, and `degree_program` for fast BM25 lexical matching in Hybrid RAG.
+
+## Planned Tables (Next Milestones)
 - `programmes`: curated ~10 official Metropolia programmes for inferred matching
 - `benchmark_results`: evaluation outputs for baseline vs. grounded RAG

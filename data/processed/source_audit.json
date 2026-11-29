@@ -21,7 +21,7 @@
     "marc",
     "etdms"
   ],
-  "metadata_prefix": "oai_dc",
+  "metadata_prefix": "xoai",
   "metropolia_sets": [
     {
       "setSpec": "com_11111_52070",

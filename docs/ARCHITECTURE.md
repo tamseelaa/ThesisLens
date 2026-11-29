@@ -11,12 +11,21 @@ Storage:      SQLite (data/researchradar.db)
 Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11434)
 ```
 
-## Module Responsibilities (Day 1 Implemented)
+## Module Responsibilities
+
+### Ingestion & Storage
 - `app/services/oai_pmh.py`: HTTP client with bounded retries, rate-limit backoff (`429`/`5xx`), and XXE-safe `lxml` XML envelope parsing.
 - `app/services/metadata_parser.py`: Extracts structured fields from `xoai` XML (with `oai_dc` fallback) without performing HTTP or DB calls.
 - `app/services/normalizer.py`: Standardizes multilingual `fi=|sv=|en=` strings, language codes, dates, canonical URLs, and deduplicated keyword/subject lists.
-- `app/models/database.py`: Manages SQLite connections, schema initialization (`theses`, `harvest_runs`), and transactional `ON CONFLICT(oai_id) DO UPDATE` upserts.
-- `app/services/ingestion.py`: Orchestrates `resumptionToken` pagination, `from`/`until` date bounds, per-batch commits, and data-quality reporting.
+- `app/models/database.py`: Manages SQLite connections, schema initialization (`theses`, `harvest_runs`, `embeddings`, `thesis_clusters`, `theses_fts`), and transactional `ON CONFLICT` upserts.
+- `app/services/ingestion.py`: Orchestrates `resumptionToken` pagination, `from`/`until` date bounds, balanced `--target-per-lang` harvesting, per-batch commits, and data-quality reporting.
+
+### Semantic Search, Clustering & Explorer UI
+- `app/services/embeddings.py`: Prepares normalized `Title + Abstract + Keywords + Subject + Programme` text (excluding personal author fields), caches SHA-256 `text_hash`, and encodes `384`-dim L2-normalized vectors on CPU with `intfloat/multilingual-e5-small`.
+- `app/services/retrieval.py`: Metadata-filtered Hybrid RAG combining dense cosine similarity with SQLite `FTS5` BM25 ranks via Reciprocal Rank Fusion (RRF), plus a `BaseReranker` extension hook for future Stage-2 cross-encoder reranking.
+- `app/services/clustering.py`: Runs `KMeans` (`k=8`) in 384-dim space, `UMAP` 2D projection (with `PCA` fallback for `<15` records), cross-cluster TF-IDF label generation, and Finnish/English language-separation auditing.
+- `app/routes/main.py` & `app/routes/api.py`: Thin Flask controllers serving `/`, `/research`, `/api/health`, `/api/map`, `/api/search`, and `/api/thesis/<id>`.
+- `app/templates/` & `app/static/`: Linear/Notion/ResearchRabbit-inspired Explorer UI with SVG Plotly scatter map (`scatter`), Topic Constellation brand icon, skeleton loading, and thesis detail modal.
 
 ## Key Engineering Rules
 - Separate HTTP, XML parsing, normalization, and database writes into distinct functions.

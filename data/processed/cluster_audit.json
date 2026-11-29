@@ -5,7 +5,7 @@
   "clusters": [
     {
       "cluster_id": 0,
-      "label": "Musiikki · Musiikin Tutkinto-Ohjelma · Elokuvan Ja Television Tutkinto-Ohjelma",
+      "label": "Opinnäytteet · Musiikki · Animaatio",
       "count": 138,
       "languages": {
         "fin": 131,
@@ -15,7 +15,7 @@
     },
     {
       "cluster_id": 1,
-      "label": "Degree Programme In International Business And Logistics · Marketing · Degree Programme In Nursing",
+      "label": "Nursing · Nurses · Marketing",
       "count": 485,
       "languages": {
         "eng": 483,
@@ -26,7 +26,7 @@
     },
     {
       "cluster_id": 2,
-      "label": "Rakennustekniikan Tutkinto-Ohjelma · Talotekniikan Tutkinto-Ohjelma · Sähkövoimatekniikka",
+      "label": "Rakentaminen · Lvi · Energiatehokkuus",
       "count": 197,
       "languages": {
         "fin": 191,
@@ -36,7 +36,7 @@
     },
     {
       "cluster_id": 3,
-      "label": "Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma · Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka",
+      "label": "Automation · Ohjelmointi · Testing",
       "count": 189,
       "languages": {
         "fin": 136,
@@ -46,7 +46,7 @@
     },
     {
       "cluster_id": 4,
-      "label": "Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka · Tuotantotalouden Tutkinto-Ohjelma",
+      "label": "Programming · Technology · Management",
       "count": 280,
       "languages": {
         "fin": 152,
@@ -56,7 +56,7 @@
     },
     {
       "cluster_id": 5,
-      "label": "Hoitotyö · Sosiaalialan Tutkinto-Ohjelma · Sairaanhoitotyön Tutkinto-Ohjelma",
+      "label": "Kirjallisuuskatsaus · Suun · Tukeminen",
       "count": 311,
       "languages": {
         "fin": 280,
@@ -66,7 +66,7 @@
     },
     {
       "cluster_id": 6,
-      "label": "Liiketalouden Tutkinto-Ohjelma · Kehittäminen · Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma",
+      "label": "Johtaminen · Markkinointi · Yritykset",
       "count": 174,
       "languages": {
         "fin": 167,
@@ -76,7 +76,7 @@
     },
     {
       "cluster_id": 7,
-      "label": "Degree Programme In Information Technology · Degree Programme In Electronics · Master'S Degree Programme In Information Technology",
+      "label": "Software · Technology · Mobile",
       "count": 345,
       "languages": {
         "eng": 344,
