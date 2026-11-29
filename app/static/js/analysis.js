@@ -133,9 +133,13 @@
             .slice(0, 6)
             .map(
               (i) => `
-          <div class="mini-card">
-            <div><strong>${esc(i.theme_a)}</strong> (${i.theme_a_count}) &times; <strong>${esc(i.theme_b)}</strong> (${i.theme_b_count})</div>
-            <div class="meta-label">Co-occurrences: ${i.co_occurrence_count} · Underexplored intersection</div>
+          <div class="mini-card intersection-card">
+            <div class="intersection-pair">
+              <strong>${esc(i.theme_a)}</strong> <span class="count-inline">(${i.theme_a_count})</span>
+              <span class="pair-x">&times;</span>
+              <strong>${esc(i.theme_b)}</strong> <span class="count-inline">(${i.theme_b_count})</span>
+            </div>
+            <span class="badge badge-gap">${i.co_occurrence_count} ${i.co_occurrence_count === 1 ? "co-occurrence" : "co-occurrences"}</span>
           </div>`
             )
             .join("")
@@ -158,8 +162,11 @@
         .map(
           (d) => `
           <div class="mini-card">
-            <div class="badge-row"><strong>${esc(d.programme)}</strong> <span class="badge badge-fts">${d.thesis_count} thesis(es)</span></div>
-            <div class="meta-label">${d.supporting_theses.slice(0, 2).map((t) => `<a class="btn-link" href="${esc(t.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t.title.slice(0, 48))}… &nearr;</a>`).join(" · ")}</div>
+            <div class="prog-header">
+              <strong>${esc(d.programme)}</strong>
+              <span class="badge badge-fts">${d.thesis_count} ${d.thesis_count === 1 ? "thesis" : "theses"}</span>
+            </div>
+            <div class="prog-links">${d.supporting_theses.slice(0, 2).map((t) => `<a class="btn-link" href="${esc(t.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t.title.slice(0, 52))}… &nearr;</a>`).join("")}</div>
           </div>`
         )
         .join("")
@@ -171,8 +178,11 @@
         .map(
           (m) => `
           <div class="mini-card">
-            <div class="badge-row"><strong>${esc(m.programme)}</strong> <span class="badge">related (inferred) · ${(m.similarity * 100).toFixed(1)}%</span></div>
-            <div class="meta-label">${esc(m.school)} · <a class="btn-link" href="${esc(m.source_url)}" target="_blank" rel="noopener noreferrer">Official page &nearr;</a></div>
+            <div class="prog-header">
+              <strong>${esc(m.programme)}</strong>
+              <span class="badge badge-inferred">Inferred &middot; ${(m.similarity * 100).toFixed(1)}%</span>
+            </div>
+            <div class="meta-label">${esc(m.school)} &middot; <a class="btn-link" href="${esc(m.source_url)}" target="_blank" rel="noopener noreferrer">Official page &nearr;</a></div>
           </div>`
         )
         .join("")

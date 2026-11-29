@@ -247,21 +247,24 @@ def compute_evidence_indicators(
         mean_sim >= STRONG_MEAN_SIM or (mean_sim >= WEAK_MEAN_SIM and fts_hits >= 3)
     ):
         label = "Strong"
+        match_word = "match" if fts_hits == 1 else "matches"
         rationale = (
             f"{len(supporting)} supporting theses found with top-5 mean similarity {mean_sim:.3f} "
-            f"and {fts_hits} lexical keyword match(es)."
+            f"and {fts_hits} lexical keyword {match_word}."
         )
     elif len(supporting) >= WEAK_MIN_RECORDS and (mean_sim >= WEAK_MEAN_SIM or fts_hits >= 1):
         label = "Weak"
+        rec_word = "record" if len(supporting) == 1 else "records"
         rationale = (
-            f"Limited evidence: {len(supporting)} loosely/moderately related record(s) "
+            f"Limited evidence: {len(supporting)} loosely/moderately related {rec_word} "
             f"(top-5 mean similarity {mean_sim:.3f}); treat patterns cautiously."
         )
     else:
         label = "Insufficient"
+        rec_word = "record" if len(supporting) == 1 else "records"
         rationale = (
             f"Insufficient evidence in the indexed dataset (top-5 mean similarity {mean_sim:.3f}, "
-            f"{len(supporting)} supporting record(s) above threshold)."
+            f"{len(supporting)} supporting {rec_word} above threshold)."
         )
 
     return {

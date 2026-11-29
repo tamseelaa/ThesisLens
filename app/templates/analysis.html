@@ -2,59 +2,59 @@
 {% block title %}Research Analysis · ThesisLens{% endblock %}
 
 {% block content %}
-<section class="surface search-shell">
-  <div class="search-header">
+<section class="surface search-shell analysis-shell">
+  <div class="analysis-header-row">
     <h1>Research Gap &amp; Programme Analysis</h1>
-    <p class="subtitle">
-      Deterministic theme co-occurrence analysis, transparent evidence quality indicators, and two-tier degree-programme matching.
-    </p>
+    <p class="subtitle">Theme co-occurrence, evidence quality, and degree-programme matching.</p>
   </div>
 
-  <form id="analysis-form" class="search-form">
-    <div class="search-input-wrap">
-      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-        <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      <input
-        type="text"
-        id="analysis-query"
-        placeholder="Enter a research question or topic to analyze…"
-        maxlength="500"
-        autocomplete="off"
-        required
-      />
-      <kbd class="kbd-hint" aria-hidden="true">Enter</kbd>
+  <form id="analysis-form" class="analysis-toolbar">
+    <div class="analysis-search-group">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="text"
+          id="analysis-query"
+          placeholder="Enter a research question or topic to analyze…"
+          maxlength="500"
+          autocomplete="off"
+          required
+        />
+        <kbd class="kbd-hint" aria-hidden="true">Enter</kbd>
+      </div>
+      <button type="submit" id="analyze-btn" class="btn-primary">Analyze</button>
     </div>
-    <button type="submit" id="analyze-btn" class="btn-primary">Analyze</button>
-  </form>
 
-  <div class="filters-row">
-    <label class="filter-field">
-      <span>Candidates (top-k)</span>
-      <select id="param-topk">
-        <option value="20">20 theses</option>
-        <option value="30" selected>30 theses</option>
-        <option value="50">50 theses</option>
-      </select>
-    </label>
-    <label class="filter-field">
-      <span>Min theme frequency</span>
-      <select id="param-mintheme">
-        <option value="2">2+ records</option>
-        <option value="3" selected>3+ records</option>
-        <option value="4">4+ records</option>
-      </select>
-    </label>
-    <label class="filter-field">
-      <span>Max pair co-occurrence</span>
-      <select id="param-maxpair">
-        <option value="0">0 (never together)</option>
-        <option value="1" selected>&le; 1 record</option>
-        <option value="2">&le; 2 records</option>
-      </select>
-    </label>
-  </div>
+    <div class="analysis-params-group">
+      <label class="filter-field compact-field">
+        <span>Top-k</span>
+        <select id="param-topk">
+          <option value="20">20 theses</option>
+          <option value="30" selected>30 theses</option>
+          <option value="50">50 theses</option>
+        </select>
+      </label>
+      <label class="filter-field compact-field">
+        <span>Min theme</span>
+        <select id="param-mintheme">
+          <option value="2">2+ records</option>
+          <option value="3" selected>3+ records</option>
+          <option value="4">4+ records</option>
+        </select>
+      </label>
+      <label class="filter-field compact-field">
+        <span>Max overlap</span>
+        <select id="param-maxpair">
+          <option value="0">0 (never)</option>
+          <option value="1" selected>&le; 1 record</option>
+          <option value="2">&le; 2 records</option>
+        </select>
+      </label>
+    </div>
+  </form>
 </section>
 
 <div id="analysis-empty" class="surface empty-state">
@@ -66,26 +66,28 @@
 
 <div id="analysis-results" class="hidden">
   <section class="surface evidence-strip" aria-label="Evidence quality indicators">
-    <div class="evidence-badge-col">
-      <span class="meta-label">Evidence Level</span>
-      <span id="ev-label" class="ev-badge">—</span>
-    </div>
-    <div class="evidence-metrics">
-      <div class="ev-metric">
-        <span class="meta-label">Top-5 Mean Similarity</span>
-        <strong id="ev-sim" class="mono">—</strong>
+    <div class="evidence-top-row">
+      <div class="evidence-badge-col">
+        <span class="meta-label">Evidence Level</span>
+        <span id="ev-label" class="ev-badge">—</span>
       </div>
-      <div class="ev-metric">
-        <span class="meta-label">Supporting Records</span>
-        <strong id="ev-records" class="mono">—</strong>
-      </div>
-      <div class="ev-metric">
-        <span class="meta-label">Year Spread</span>
-        <strong id="ev-years" class="mono">—</strong>
-      </div>
-      <div class="ev-metric">
-        <span class="meta-label">Metadata Completeness</span>
-        <strong id="ev-meta" class="mono">—</strong>
+      <div class="evidence-metrics">
+        <div class="ev-metric">
+          <span class="meta-label">Top-5 Similarity</span>
+          <strong id="ev-sim" class="mono">—</strong>
+        </div>
+        <div class="ev-metric">
+          <span class="meta-label">Supporting Records</span>
+          <strong id="ev-records" class="mono">—</strong>
+        </div>
+        <div class="ev-metric">
+          <span class="meta-label">Year Spread</span>
+          <strong id="ev-years" class="mono">—</strong>
+        </div>
+        <div class="ev-metric">
+          <span class="meta-label">Completeness</span>
+          <strong id="ev-meta" class="mono">—</strong>
+        </div>
       </div>
     </div>
     <p id="ev-rationale" class="ev-rationale"></p>
