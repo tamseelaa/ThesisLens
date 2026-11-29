@@ -27,10 +27,12 @@ Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11
 - `app/routes/main.py` & `app/routes/api.py`: Thin Flask controllers serving `/`, `/research`, `/api/health`, `/api/map`, `/api/search`, and `/api/thesis/<id>`.
 - `app/templates/` & `app/static/`: Linear/Notion/ResearchRabbit-inspired Explorer UI with SVG Plotly scatter map (`scatter`), Topic Constellation brand icon, skeleton loading, and thesis detail modal.
 
-### Research Gap Analysis & Programme Finder
+### Research Gap Analysis, Programme Finder & Grounded AI
 - `app/services/gap_analysis.py`: Deterministic theme extraction (excluding degree-programme/meta-tag noise), pair co-occurrence intersection detection, side-by-side evidence indicators (`Strong`/`Weak`/`Insufficient`), noise withholding on `Insufficient`, and 9-section Proposal Brief skeleton.
 - `app/services/programmes.py`: Two-tier Degree-Programme Finder separating direct `degree_program` thesis metadata from curated `related (inferred)` semantic matches (`>= 0.80` similarity).
-- `app/routes/research.py`: Serves `/analysis` and `POST /api/analyze` with `analysis.html` and `analysis.js`.
+- `app/services/llm_provider.py`: `LLMProvider` abstraction (`OllamaProvider` default, `APIProvider` requiring explicit consent, dynamic model discovery via `/api/tags`).
+- `app/services/grounding.py`: Evidence-packet builder, strict grounding + prompt-injection defense, JSON retry, server-side citation validation (`oai_id` -> SQLite `source_url`), and `Insufficient`/`Weak` refusal & qualification.
+- `app/routes/research.py`: Serves `/analysis`, `POST /api/analyze`, `GET /api/providers`, and `POST /api/synthesize` with `analysis.html` and `analysis.js`.
 
 ## Key Engineering Rules
 - Separate HTTP, XML parsing, normalization, and database writes into distinct functions.

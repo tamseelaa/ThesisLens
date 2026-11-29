@@ -31,6 +31,8 @@ Real XML responses captured from `https://www.theseus.fi/server/oai/request`:
    - Verifies theme extraction, co-occurrence intersection detection, and `Strong`/`Weak`/`Insufficient` evidence labels.
    - Verifies direct `degree_program` metadata vs. `related (inferred)` programme separation.
    - Verifies `/analysis` and `POST /api/analyze` routes, plus withholding gap/theme noise on `Insufficient` queries.
-
-## Planned Test Suites (Next Milestones)
-- `tests/test_grounding.py`: fabricated citations, insufficient evidence refusal, prompt-injection inside abstracts, Ollama/API failure handling.
+5. **`tests/test_grounding.py`**
+   - Verifies fabricated citations are rejected and valid `oai_id`s resolve to SQLite `source_url`s.
+   - Verifies `Insufficient` evidence refuses without calling the LLM and `Weak` evidence qualifies conclusions.
+   - Verifies prompt-injection text inside abstracts is treated as untrusted data.
+   - Verifies JSON-repair retry, Ollama unavailability errors, explicit API consent enforcement, and `/api/providers` + `/api/synthesize` routes.

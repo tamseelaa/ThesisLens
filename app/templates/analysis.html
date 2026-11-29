@@ -132,6 +132,33 @@
         <button type="button" id="copy-proposal-btn" class="btn-ghost">Copy brief</button>
       </div>
     </div>
+
+    <div class="ai-provider-bar">
+      <div class="ai-provider-controls">
+        <label class="filter-field">
+          <span>LLM Provider (Local by default)</span>
+          <select id="ai-provider">
+            <option value="ollama" selected>Local Ollama (Private)</option>
+            <option value="api">External API (Explicit Opt-in)</option>
+          </select>
+        </label>
+        <label class="filter-field" id="ollama-model-wrap">
+          <span>Local Model</span>
+          <select id="ai-model">
+            <option value="">Loading models…</option>
+          </select>
+        </label>
+        <button type="button" id="synthesize-btn" class="btn-primary btn-sm" style="align-self:flex-end;">
+          Generate Grounded Proposal (AI)
+        </button>
+      </div>
+      <label id="api-consent-wrap" class="api-consent hidden">
+        <input type="checkbox" id="api-consent-checkbox" />
+        <span>I explicitly consent to sending my research question and retrieved thesis excerpts to an external API.</span>
+      </label>
+      <div id="ai-status-msg" class="ai-status-msg hidden"></div>
+    </div>
+
     <div id="proposal-box" class="proposal-body"></div>
   </section>
 </div>

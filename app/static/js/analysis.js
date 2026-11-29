@@ -8,6 +8,61 @@
   const emptyEl = document.getElementById("analysis-empty");
   const resultsEl = document.getElementById("analysis-results");
 
+  const providerSelect = document.getElementById("ai-provider");
+  const modelSelect = document.getElementById("ai-model");
+  const modelWrap = document.getElementById("ollama-model-wrap");
+  const consentWrap = document.getElementById("api-consent-wrap");
+  const consentCheckbox = document.getElementById("api-consent-checkbox");
+  const synthesizeBtn = document.getElementById("synthesize-btn");
+  const aiStatusMsg = document.getElementById("ai-status-msg");
+
+  let lastQuery = "";
+
+  async function loadProviders() {
+    try {
+      const resp = await fetch("/api/providers");
+      const data = await resp.json();
+      modelSelect.innerHTML = "";
+      const models = (data.ollama && data.ollama.models) || [];
+      if (data.ollama && data.ollama.reachable && models.length) {
+        const preferred =
+          models.find((m) => m.includes("qwen2.5:1.5b")) ||
+          models.find((m) => m.includes("qwen2.5") || m.includes("llama3.2")) ||
+          models[0];
+        for (const m of models) {
+          const opt = document.createElement("option");
+          opt.value = m;
+          opt.textContent = m;
+          if (m === preferred) opt.selected = true;
+          modelSelect.appendChild(opt);
+        }
+      } else {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = data.ollama && data.ollama.reachable ? "No local models installed" : "Ollama unavailable";
+        modelSelect.appendChild(opt);
+      }
+      if (!data.api || !data.api.enabled) {
+        const apiOpt = providerSelect.querySelector('option[value="api"]');
+        if (apiOpt) apiOpt.textContent = "External API (Not configured)";
+      }
+    } catch (_) {
+      modelSelect.innerHTML = '<option value="">Could not check Ollama</option>';
+    }
+  }
+
+  providerSelect.addEventListener("change", () => {
+    const isApi = providerSelect.value === "api";
+    consentWrap.classList.toggle("hidden", !isApi);
+    modelWrap.classList.toggle("hidden", isApi);
+  });
+
+  function showAiStatus(text, kind = "info") {
+    aiStatusMsg.textContent = text;
+    aiStatusMsg.className = `ai-status-msg ai-status-${kind}`;
+    aiStatusMsg.classList.remove("hidden");
+  }
+
   function esc(str) {
     return String(str || "")
       .replace(/&/g, "&amp;")
@@ -19,6 +74,8 @@
     e.preventDefault();
     const query = queryInput.value.trim();
     if (!query) return;
+    lastQuery = query;
+    aiStatusMsg.classList.add("hidden");
 
     emptyEl.classList.remove("hidden");
     emptyEl.innerHTML = '<p class="empty-title">Analyzing indexed theses…</p><p class="empty-desc">Extracting themes, co-occurrences, and programme associations.</p>';
@@ -204,5 +261,50 @@
   }
 
   form.addEventListener("submit", runAnalysis);
+
+  synthesizeBtn.addEventListener("click", async () => {
+    if (!lastQuery) return;
+    synthesizeBtn.disabled = true;
+    synthesizeBtn.textContent = "Synthesizing…";
+    showAiStatus("Running grounded synthesis from validated evidence packet…", "info");
+
+    try {
+      const resp = await fetch("/api/synthesize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          query: lastQuery,
+          provider: providerSelect.value,
+          model: modelSelect.value,
+          explicit_api_consent: consentCheckbox.checked,
+          top_k: Number(topkEl.value),
+          min_theme_count: Number(minThemeEl.value),
+          max_pair_count: Number(maxPairEl.value),
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        showAiStatus(data.error || "Synthesis failed.", "error");
+        return;
+      }
+
+      renderProposal(data.proposal);
+      const rejectedNote =
+        data.rejected_citations && data.rejected_citations.length
+          ? ` (${data.rejected_citations.length} unverified citation(s) rejected server-side)`
+          : "";
+      const meta = data.status === "refused"
+        ? data.message
+        : `${data.message} · Provider: ${data.provider} (${data.model}) · ${data.latency_ms} ms${rejectedNote}`;
+      showAiStatus(meta, data.status === "refused" ? "warn" : "ok");
+    } catch (_) {
+      showAiStatus("Network or server error during synthesis.", "error");
+    } finally {
+      synthesizeBtn.disabled = false;
+      synthesizeBtn.textContent = "Generate Grounded Proposal (AI)";
+    }
+  });
+
+  loadProviders();
 })();
 
