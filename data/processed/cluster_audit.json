@@ -1,91 +1,92 @@
 {
-  "total_clustered": 1250,
+  "total_clustered": 2119,
   "n_clusters": 8,
   "method": "umap",
   "clusters": [
     {
       "cluster_id": 0,
       "label": "Musiikki · Musiikin Tutkinto-Ohjelma · Elokuvan Ja Television Tutkinto-Ohjelma",
-      "count": 131,
+      "count": 138,
       "languages": {
-        "fin": 128,
-        "eng": 3
+        "fin": 131,
+        "eng": 7
       },
-      "top_language_share": 0.977
+      "top_language_share": 0.949
     },
     {
       "cluster_id": 1,
-      "label": "Sosiaalialan Tutkinto-Ohjelma · Varhaiskasvatus · Toimintaterapia",
-      "count": 148,
+      "label": "Degree Programme In International Business And Logistics · Marketing · Degree Programme In Nursing",
+      "count": 485,
       "languages": {
-        "fin": 142,
-        "eng": 6
+        "eng": 483,
+        "fin": 1,
+        "fra": 1
       },
-      "top_language_share": 0.959
+      "top_language_share": 0.996
     },
     {
       "cluster_id": 2,
-      "label": "Hoitotyö · Sairaanhoitotyön Tutkinto-Ohjelma · Ensihoito",
-      "count": 169,
+      "label": "Rakennustekniikan Tutkinto-Ohjelma · Talotekniikan Tutkinto-Ohjelma · Sähkövoimatekniikka",
+      "count": 197,
       "languages": {
-        "fin": 167,
-        "eng": 2
+        "fin": 191,
+        "eng": 6
       },
-      "top_language_share": 0.988
+      "top_language_share": 0.97
     },
     {
       "cluster_id": 3,
-      "label": "Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka · Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma",
-      "count": 126,
+      "label": "Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma · Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka",
+      "count": 189,
       "languages": {
-        "fin": 116,
-        "eng": 10
+        "fin": 136,
+        "eng": 53
       },
-      "top_language_share": 0.921
+      "top_language_share": 0.72
     },
     {
       "cluster_id": 4,
-      "label": "Liiketalouden Tutkinto-Ohjelma · Kehittäminen · Markkinointi",
-      "count": 139,
+      "label": "Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma · Tietotekniikka · Tuotantotalouden Tutkinto-Ohjelma",
+      "count": 280,
       "languages": {
-        "fin": 138,
-        "eng": 1
+        "fin": 152,
+        "eng": 128
       },
-      "top_language_share": 0.993
+      "top_language_share": 0.543
     },
     {
       "cluster_id": 5,
-      "label": "Rakennustekniikan Tutkinto-Ohjelma · Talotekniikan Tutkinto-Ohjelma · Sähkö- Ja Automaatiotekniikan Tutkinto-Ohjelma",
-      "count": 188,
+      "label": "Hoitotyö · Sosiaalialan Tutkinto-Ohjelma · Sairaanhoitotyön Tutkinto-Ohjelma",
+      "count": 311,
       "languages": {
-        "fin": 188
+        "fin": 280,
+        "eng": 31
       },
-      "top_language_share": 1.0
+      "top_language_share": 0.9
     },
     {
       "cluster_id": 6,
-      "label": "Talotekniikka · Mediatekniikka · Sähkötekniikka",
-      "count": 197,
+      "label": "Liiketalouden Tutkinto-Ohjelma · Kehittäminen · Tieto- Ja Viestintätekniikan Tutkinto-Ohjelma",
+      "count": 174,
       "languages": {
-        "fin": 177,
-        "eng": 20
+        "fin": 167,
+        "eng": 7
       },
-      "top_language_share": 0.898
+      "top_language_share": 0.96
     },
     {
       "cluster_id": 7,
-      "label": "Degree Programme In International Business And Logistics · Degree Programme In Information Technology · Marketing",
-      "count": 152,
+      "label": "Degree Programme In Information Technology · Degree Programme In Electronics · Master'S Degree Programme In Information Technology",
+      "count": 345,
       "languages": {
-        "eng": 148,
-        "fin": 3,
-        "fra": 1
+        "eng": 344,
+        "fin": 1
       },
-      "top_language_share": 0.974
+      "top_language_share": 0.997
     }
   ],
   "language_audit": {
-    "clusters_with_85pct_single_language": 8,
+    "clusters_with_85pct_single_language": 6,
     "total_clusters": 8,
     "note": "Check whether Finnish and English theses separate by language vs. topic."
   }

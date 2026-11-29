@@ -12,42 +12,69 @@ from typing import Any
 import numpy as np
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
+from sklearn.feature_extraction.text import TfidfVectorizer
 
 from app.models.database import get_connection, init_db
 from app.services.embeddings import DEFAULT_EMBEDDING_MODEL
 
 _STOPWORDS = {
-    "ja", "on", "sekä", "the", "and", "of", "in", "to", "for", "with", "using",
-    "opinnäytetyö", "tutkimus", "kehittäminen", "suunnittelu", "toteutus", "case",
+    "ja", "on", "sekä", "että", "kuin", "tai", "mutta", "myös", "varten", "kautta",
+    "the", "and", "of", "in", "to", "for", "with", "using", "based", "from", "into",
+    "opinnäytetyö", "tutkimus", "kehittäminen", "suunnittelu", "toteutus", "case", "study",
+    "thesis", "development", "design", "analysis", "implementation", "system", "systems",
+    "application", "applications", "metropolia", "company", "yritys", "oy", "project",
 }
 
 
-def _extract_cluster_label(cluster_rows: list[dict[str, Any]], cluster_id: int) -> str:
-    """Generate an interpretable label from top keywords/subjects or title terms."""
-    term_counts: Counter[str] = Counter()
-
-    for row in cluster_rows:
-        for field in ("keywords", "subject"):
+def _extract_all_cluster_labels(grouped: dict[int, list[dict[str, Any]]], k: int) -> dict[int, str]:
+    """Generate distinctive cluster labels using TF-IDF across cluster title+keyword corpora."""
+    docs: list[str] = []
+    for cid in range(k):
+        parts: list[str] = []
+        for row in grouped[cid]:
+            title = str(row.get("title") or "")
+            kws = []
             try:
-                items = json.loads(row[field] or "[]")
+                kws = json.loads(row.get("keywords") or "[]")
             except (json.JSONDecodeError, TypeError):
-                items = []
-            for item in items:
-                cleaned = " ".join(str(item).split()).strip()
-                if cleaned and len(cleaned) > 2:
-                    term_counts[cleaned.lower()] += 2
+                kws = []
+            parts.append(title)
+            if kws:
+                parts.append(" ".join(str(x) for x in kws))
+        docs.append(" ".join(parts))
 
-    if not term_counts:
-        for row in cluster_rows:
-            for word in re.findall(r"[A-Za-zÅÄÖåäö]{4,}", row["title"] or ""):
-                lw = word.lower()
-                if lw not in _STOPWORDS:
-                    term_counts[lw] += 1
+    if k <= 1 or not any(d.strip() for d in docs):
+        return {cid: f"Topic Group {cid + 1}" for cid in range(k)}
 
-    top_terms = [term for term, _ in term_counts.most_common(3)]
-    if not top_terms:
-        return f"Topic Group {cluster_id + 1}"
-    return " · ".join(t.title() for t in top_terms)
+    try:
+        vec = TfidfVectorizer(
+            stop_words=list(_STOPWORDS),
+            token_pattern=r"(?u)\b[A-Za-zÅÄÖåäö]{3,}\b",
+            ngram_range=(1, 2),
+            max_features=2000,
+        )
+        tfidf = vec.fit_transform(docs)
+        feature_names = vec.get_feature_names_out()
+    except ValueError:
+        return {cid: f"Topic Group {cid + 1}" for cid in range(k)}
+
+    labels: dict[int, str] = {}
+    for cid in range(k):
+        row_scores = tfidf[cid].toarray().ravel()
+        top_indices = np.argsort(-row_scores)
+        chosen: list[str] = []
+        for idx in top_indices:
+            if row_scores[idx] <= 0:
+                break
+            term = feature_names[idx]
+            # Avoid picking both a unigram and a bigram containing it
+            if any(term in existing or existing in term for existing in chosen):
+                continue
+            chosen.append(term)
+            if len(chosen) == 3:
+                break
+        labels[cid] = " · ".join(t.title() for t in chosen) if chosen else f"Topic Group {cid + 1}"
+    return labels
 
 
 def _reduce_to_2d(vectors: np.ndarray) -> tuple[np.ndarray, str]:
@@ -85,7 +112,7 @@ def cluster_and_project(
     with get_connection(db_path) as conn:
         rows = conn.execute(
             """
-            SELECT t.id, t.title, t.keywords, t.subject, t.language, e.embedding, e.dimension
+            SELECT t.id, t.title, t.keywords, t.subject, t.degree_program, t.language, e.embedding, e.dimension
             FROM theses t
             JOIN embeddings e ON e.thesis_id = t.id
             WHERE t.deleted = 0 AND e.model_name = ?
@@ -114,7 +141,7 @@ def cluster_and_project(
     for idx, row in enumerate(rows):
         grouped[int(labels[idx])].append(dict(row))
 
-    cluster_names = {cid: _extract_cluster_label(grouped[cid], cid) for cid in range(k)}
+    cluster_names = _extract_all_cluster_labels(grouped, k)
     now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     with get_connection(db_path) as conn:

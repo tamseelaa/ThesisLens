@@ -30,14 +30,25 @@ def harvest_theses(
     from_date: Optional[str] = None,
     until_date: Optional[str] = None,
     reset_db: bool = False,
+    target_per_lang: Optional[int] = None,
 ) -> dict[str, Any]:
     """Harvest thesis records from OAI-PMH into SQLite with pagination and resume safety."""
     init_db(db_path)
+    lang_counts: dict[str, int] = {"fin": 0, "eng": 0}
+    existing_oai_ids: set[str] = set()
     if reset_db:
         with get_connection(db_path) as conn:
             conn.execute("DELETE FROM theses")
             conn.execute("DELETE FROM harvest_runs")
             conn.commit()
+    elif target_per_lang is not None:
+        with get_connection(db_path) as conn:
+            for r in conn.execute(
+                "SELECT oai_id, language FROM theses WHERE deleted = 0"
+            ).fetchall():
+                existing_oai_ids.add(r["oai_id"])
+                if r["language"] in lang_counts:
+                    lang_counts[r["language"]] += 1
 
     started_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
@@ -96,6 +107,15 @@ def harvest_theses(
                     records_skipped += 1
                     continue
 
+                if target_per_lang is not None and not normalized["deleted"]:
+                    if normalized["oai_id"] in existing_oai_ids:
+                        continue
+                    lang = normalized["language"]
+                    if lang not in lang_counts or lang_counts[lang] >= target_per_lang:
+                        continue
+                    lang_counts[lang] += 1
+                    existing_oai_ids.add(normalized["oai_id"])
+
                 if normalized["deleted"]:
                     records_deleted += 1
                 batch_to_save.append(normalized)
@@ -107,6 +127,8 @@ def harvest_theses(
                     conn.commit()
                 records_saved += len(batch_to_save)
 
+            if target_per_lang is not None and all(v >= target_per_lang for v in lang_counts.values()):
+                break
             if max_records is not None and records_fetched >= max_records:
                 break
             if not token:

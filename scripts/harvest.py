@@ -25,6 +25,7 @@ def main() -> int:
     parser.add_argument("--max-records", type=int, default=300, help="Max records to harvest.")
     parser.add_argument("--from-date", default=None, help="OAI-PMH from datestamp (YYYY-MM-DD).")
     parser.add_argument("--until-date", default=None, help="OAI-PMH until datestamp (YYYY-MM-DD).")
+    parser.add_argument("--target-per-lang", type=int, default=None, help="Target equal count per language (fin/eng).")
     parser.add_argument("--reset", action="store_true", help="Clear existing theses before harvesting.")
     args = parser.parse_args()
 
@@ -37,6 +38,7 @@ def main() -> int:
         from_date=args.from_date,
         until_date=args.until_date,
         reset_db=args.reset,
+        target_per_lang=args.target_per_lang,
     )
     print("Harvest summary:")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
