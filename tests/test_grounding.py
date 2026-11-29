@@ -148,3 +148,27 @@ def test_api_providers_endpoint(tmp_path):
     client = app.test_client()
     assert client.get("/api/providers").status_code == 200
     assert client.post("/api/synthesize", json={"query": ""}).status_code == 400
+
+
+def test_string_limitations_and_objectives_are_not_split_by_character():
+    fake = FakeProvider(
+        [
+            json.dumps(
+                {
+                    "research_title": "New Exploratory Study",
+                    "background": "Bg.",
+                    "observed_research_landscape": "Landscape.",
+                    "potential_research_opportunity": "Opp.",
+                    "research_question": "RQ?",
+                    "objectives": "Single objective string",
+                    "suggested_methodology": "Qualitative study.",
+                    "cited_ids": ["oai:theseus.fi:11111/100"],
+                    "limitations": "Single limitation string",
+                }
+            )
+        ]
+    )
+    res = synthesize_grounded_proposal(_sample_analysis(label="Strong"), fake)
+    assert res["proposal"]["objectives"] == ["Single objective string"]
+    assert res["proposal"]["limitations"][0] == "Single limitation string"
+    assert "Indexed sample only." in res["proposal"]["limitations"]
