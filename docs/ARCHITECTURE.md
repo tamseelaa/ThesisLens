@@ -27,6 +27,11 @@ Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11
 - `app/routes/main.py` & `app/routes/api.py`: Thin Flask controllers serving `/`, `/research`, `/api/health`, `/api/map`, `/api/search`, and `/api/thesis/<id>`.
 - `app/templates/` & `app/static/`: Linear/Notion/ResearchRabbit-inspired Explorer UI with SVG Plotly scatter map (`scatter`), Topic Constellation brand icon, skeleton loading, and thesis detail modal.
 
+### Research Gap Analysis & Programme Finder
+- `app/services/gap_analysis.py`: Deterministic theme extraction (excluding degree-programme/meta-tag noise), pair co-occurrence intersection detection, side-by-side evidence indicators (`Strong`/`Weak`/`Insufficient`), noise withholding on `Insufficient`, and 9-section Proposal Brief skeleton.
+- `app/services/programmes.py`: Two-tier Degree-Programme Finder separating direct `degree_program` thesis metadata from curated `related (inferred)` semantic matches (`>= 0.80` similarity).
+- `app/routes/research.py`: Serves `/analysis` and `POST /api/analyze` with `analysis.html` and `analysis.js`.
+
 ## Key Engineering Rules
 - Separate HTTP, XML parsing, normalization, and database writes into distinct functions.
 - Never allow an LLM to generate or resolve source URLs—all citations are validated server-side against retrieved `oai_id`s.

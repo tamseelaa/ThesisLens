@@ -10,7 +10,7 @@ Real XML responses captured from `https://www.theseus.fi/server/oai/request`:
 - `sample_list_records_xoai.xml` & `sample_list_records_oai_dc.xml`
 - `sample_get_record_xoai.xml` & `sample_get_record_oai_dc.xml`
 
-## Current Test Suites (16 Passing Tests)
+## Current Test Suites (21 Passing Tests)
 1. **`tests/test_parser.py`**
    - Parses real `xoai` and `oai_dc` fixtures end-to-end.
    - Verifies missing abstract handling and multi-author preservation.
@@ -27,7 +27,10 @@ Real XML responses captured from `https://www.theseus.fi/server/oai/request`:
    - Verifies empty dataset handling for retrieval and clustering, plus `ValueError` on empty queries.
    - Verifies Hybrid RAG ranking (`Dense + FTS5 + RRF`), Finnish queries, language filters, and year filters.
    - Verifies small-dataset PCA clustering fallback and Flask routes (`/`, `/api/health`, `/api/map`, `/api/search`, `/api/thesis/<id>`).
+4. **`tests/test_gap_analysis.py`**
+   - Verifies theme extraction, co-occurrence intersection detection, and `Strong`/`Weak`/`Insufficient` evidence labels.
+   - Verifies direct `degree_program` metadata vs. `related (inferred)` programme separation.
+   - Verifies `/analysis` and `POST /api/analyze` routes, plus withholding gap/theme noise on `Insufficient` queries.
 
-## Planned Test Suites (Days 3–6)
-- `tests/test_gap_analysis.py`: theme extraction, co-occurrence intersections, evidence labels, direct vs. inferred programme separation.
+## Planned Test Suites (Next Milestones)
 - `tests/test_grounding.py`: fabricated citations, insufficient evidence refusal, prompt-injection inside abstracts, Ollama/API failure handling.

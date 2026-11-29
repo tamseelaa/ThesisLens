@@ -51,6 +51,9 @@ Stores KMeans cluster assignments and 2D projection coordinates:
 ### `theses_fts`
 Virtual `FTS5` table (`unicode61` tokenizer) indexing `title`, `abstract`, `keywords`, `subject`, and `degree_program` for fast BM25 lexical matching in Hybrid RAG.
 
+### `programmes`
+Stores 10 curated official Metropolia degree programmes used for `related (inferred)` semantic matching:
+- `id`, `code` (`UNIQUE`), `name`, `school`, `level`, `description`, `keywords` (JSON array), `source_url`, `last_verified`
+
 ## Planned Tables (Next Milestones)
-- `programmes`: curated ~10 official Metropolia programmes for inferred matching
 - `benchmark_results`: evaluation outputs for baseline vs. grounded RAG
