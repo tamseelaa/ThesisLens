@@ -20,11 +20,13 @@ def create_app(test_config: Optional[dict] = None) -> Flask:
     init_db(app.config["DATABASE_PATH"])
 
     from app.routes.api import api_bp
+    from app.routes.evaluation import evaluation_bp
     from app.routes.main import main_bp
     from app.routes.research import research_bp
 
     app.register_blueprint(main_bp)
     app.register_blueprint(research_bp)
+    app.register_blueprint(evaluation_bp)
     app.register_blueprint(api_bp, url_prefix="/api")
 
     @app.errorhandler(404)

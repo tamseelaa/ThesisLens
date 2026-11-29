@@ -83,6 +83,28 @@ CREATE TABLE IF NOT EXISTS programmes (
     source_url TEXT NOT NULL,
     last_verified TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS benchmark_results (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    run_id TEXT NOT NULL,
+    question_id TEXT NOT NULL,
+    category TEXT NOT NULL,
+    method TEXT NOT NULL,
+    question TEXT NOT NULL,
+    expected_behavior TEXT NOT NULL,
+    status TEXT NOT NULL,
+    answer_text TEXT NOT NULL DEFAULT '',
+    cited_ids_json TEXT NOT NULL DEFAULT '[]',
+    valid_citations INTEGER NOT NULL DEFAULT 0,
+    invalid_citations INTEGER NOT NULL DEFAULT 0,
+    citation_existence_rate REAL,
+    precision_at_5 REAL,
+    refusal_correct INTEGER NOT NULL DEFAULT 0,
+    latency_ms REAL NOT NULL DEFAULT 0.0,
+    provider TEXT NOT NULL DEFAULT '',
+    model TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL
+);
 """
 
 

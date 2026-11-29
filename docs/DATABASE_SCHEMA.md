@@ -55,5 +55,6 @@ Virtual `FTS5` table (`unicode61` tokenizer) indexing `title`, `abstract`, `keyw
 Stores 10 curated official Metropolia degree programmes used for `related (inferred)` semantic matching:
 - `id`, `code` (`UNIQUE`), `name`, `school`, `level`, `description`, `keywords` (JSON array), `source_url`, `last_verified`
 
-## Planned Tables (Next Milestones)
-- `benchmark_results`: evaluation outputs for baseline vs. grounded RAG
+### `benchmark_results`
+Stores per-question evaluation runs for Baseline A (Plain LLM) vs. Experimental B (Grounded RAG):
+- `id`, `run_id`, `question_id`, `category`, `method`, `question`, `expected_behavior`, `status`, `answer_text`, `cited_ids_json`, `valid_citations`, `invalid_citations`, `citation_existence_rate`, `precision_at_5`, `refusal_correct`, `latency_ms`, `provider`, `model`, `created_at`

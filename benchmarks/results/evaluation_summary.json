@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-11-29T05:56:52+00:00",
+  "study_note": "Small pilot evaluation (20 hand-written Metropolia questions); counts reported alongside rates.",
+  "provider": "ollama",
+  "model": "qwen2.5:1.5b",
+  "total_questions": 20,
+  "baseline": {
+    "count": 20,
+    "refusal_correct_count": 17,
+    "refusal_correct_rate": 0.85,
+    "mean_citation_existence": 0.0,
+    "total_valid_citations": 0,
+    "total_invalid_citations": 29,
+    "answered_with_valid_citations": 0,
+    "mean_precision_at_5": null,
+    "mean_latency_ms": 5594.8
+  },
+  "rag": {
+    "count": 20,
+    "refusal_correct_count": 15,
+    "refusal_correct_rate": 0.75,
+    "mean_citation_existence": 1.0,
+    "total_valid_citations": 96,
+    "total_invalid_citations": 0,
+    "answered_with_valid_citations": 20,
+    "mean_precision_at_5": 0.9333,
+    "mean_latency_ms": 60386.3
+  }
+}

@@ -34,9 +34,9 @@
         <a href="{{ url_for('research.analysis_page') }}" class="nav-link {% if request.endpoint == 'research.analysis_page' %}active{% endif %}">
           Research Analysis
         </a>
-        <span class="nav-link disabled" title="Coming in evaluation milestone">
-          Evaluation <span class="nav-pill">Soon</span>
-        </span>
+        <a href="{{ url_for('evaluation.evaluate_page') }}" class="nav-link {% if request.endpoint == 'evaluation.evaluate_page' %}active{% endif %}">
+          Evaluation
+        </a>
       </nav>
     </div>
   </header>

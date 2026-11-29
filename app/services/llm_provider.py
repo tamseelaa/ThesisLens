@@ -63,7 +63,8 @@ class OllamaProvider(LLMProvider):
             ],
             "stream": False,
             "think": False,
-            "options": {"temperature": temperature, "num_predict": 500},
+            "format": "json",
+            "options": {"temperature": temperature, "num_predict": 750},
         }
         start = time.perf_counter()
         try:

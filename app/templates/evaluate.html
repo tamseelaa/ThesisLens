@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Evaluation · ThesisLens{% endblock %}
+
+{% block content %}
+<section class="surface search-shell">
+  <div class="search-header">
+    <h1>Plain LLM vs. Grounded RAG Evaluation</h1>
+    <p class="subtitle">
+      Pilot study across 20 hand-written Metropolia benchmark questions comparing an ungrounded LLM baseline against Theseus-grounded Hybrid RAG.
+    </p>
+  </div>
+</section>
+
+{% if not eval_data.has_results %}
+<section class="surface empty-state">
+  <p class="empty-title">No evaluation results generated yet</p>
+  <p class="empty-desc">
+    Run <code>.venv/bin/python scripts/run_evaluation.py</code> to generate real benchmark results in <code>benchmarks/results/</code>.
+  </p>
+</section>
+{% else %}
+<section class="eval-kpi-grid" aria-label="Evaluation summary">
+  <div class="surface panel-pad">
+    <span class="meta-label">Benchmark Questions</span>
+    <strong class="kpi-val mono">{{ eval_data.summary.total_questions }}</strong>
+    <span class="meta-label">4 categories &times; 5</span>
+  </div>
+  <div class="surface panel-pad">
+    <span class="meta-label">RAG Refusal Correctness</span>
+    <strong class="kpi-val mono">
+      {{ eval_data.summary.rag.refusal_correct_count }} / {{ eval_data.summary.rag.count }}
+      ({{ (eval_data.summary.rag.refusal_correct_rate * 100)|round(1) }}%)
+    </strong>
+    <span class="meta-label">Baseline: {{ eval_data.summary.baseline.refusal_correct_count }} / {{ eval_data.summary.baseline.count }}</span>
+  </div>
+  <div class="surface panel-pad">
+    <span class="meta-label">RAG Citation Existence</span>
+    <strong class="kpi-val mono">
+      {% if eval_data.summary.rag.mean_citation_existence is not none %}
+        {{ (eval_data.summary.rag.mean_citation_existence * 100)|round(1) }}%
+      {% else %}
+        n/a
+      {% endif %}
+    </strong>
+    <span class="meta-label">
+      Valid: {{ eval_data.summary.rag.total_valid_citations }} · Invalid: {{ eval_data.summary.rag.total_invalid_citations }}
+    </span>
+  </div>
+  <div class="surface panel-pad">
+    <span class="meta-label">RAG Precision@5</span>
+    <strong class="kpi-val mono">
+      {% if eval_data.summary.rag.mean_precision_at_5 is not none %}
+        {{ (eval_data.summary.rag.mean_precision_at_5 * 100)|round(1) }}%
+      {% else %}
+        n/a
+      {% endif %}
+    </strong>
+    <span class="meta-label">Model: {{ eval_data.summary.provider }} ({{ eval_data.summary.model }})</span>
+  </div>
+</section>
+
+<section class="surface panel-pad" style="margin-bottom:16px;">
+  <div class="panel-header">
+    <div>
+      <h2>Baseline A (Plain LLM) vs. Experimental B (Grounded RAG)</h2>
+      <p class="panel-subtitle">{{ eval_data.summary.study_note }}</p>
+    </div>
+    <span class="count-pill">{{ eval_data.summary.generated_at[:10] }}</span>
+  </div>
+  <div id="eval-chart" style="width:100%; height:340px;"></div>
+</section>
+
+<section class="surface panel-pad">
+  <div class="panel-header">
+    <div>
+      <h2>Question-Level Comparison (20 Questions)</h2>
+      <p class="panel-subtitle">Actual outputs saved in <code>benchmarks/results/</code></p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="eval-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Category</th>
+          <th>Question</th>
+          <th>Expected</th>
+          <th>Plain LLM</th>
+          <th>Grounded RAG</th>
+          <th>P@5</th>
+          <th>Citations</th>
+        </tr>
+      </thead>
+      <tbody id="eval-tbody"></tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+{% if eval_data.has_results %}
+<script src="{{ url_for('static', filename='js/evaluate.js') }}"></script>
+{% endif %}
+{% endblock %}

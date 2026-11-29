@@ -34,6 +34,10 @@ Local AI:     Sentence Transformers (multilingual) + Ollama (http://localhost:11
 - `app/services/grounding.py`: Evidence-packet builder, strict grounding + prompt-injection defense, JSON retry, server-side citation validation (`oai_id` -> SQLite `source_url`), verbatim-title guard, and `Insufficient`/`Weak` refusal & qualification.
 - `app/routes/research.py`: Serves `/analysis`, `POST /api/analyze`, `GET /api/providers`, and `POST /api/synthesize` with `analysis.html` and `analysis.js`.
 
+### Evaluation Benchmark & Dashboard
+- `app/services/evaluation.py` & `scripts/run_evaluation.py`: Executes 20 hand-written benchmark questions (`benchmarks/questions.json`) comparing Plain LLM (Baseline A) vs. Theseus-grounded RAG (Experimental B), measuring Precision@5, citation existence, refusal correctness, and latency, and exporting reproducible JSONs to `benchmarks/results/`.
+- `app/routes/evaluation.py`: Serves `/evaluate` and `GET /api/evaluation` with `evaluate.html` and `evaluate.js`.
+
 ## Key Engineering Rules
 - Separate HTTP, XML parsing, normalization, and database writes into distinct functions.
 - Never allow an LLM to generate or resolve source URLs—all citations are validated server-side against retrieved `oai_id`s.

@@ -889,3 +889,37 @@ code,
 .ai-status-ok { background: var(--success-bg); color: var(--success-ink); border: 1px solid #a7f3d0; }
 .ai-status-warn { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
 .ai-status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* Evaluation Dashboard */
+.eval-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.kpi-val {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0;
+}
+.table-wrap { overflow-x: auto; }
+.eval-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.eval-table th, .eval-table td {
+  text-align: left;
+  padding: 10px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.eval-table th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  background: #fafafa;
+}

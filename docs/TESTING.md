@@ -10,7 +10,7 @@ Real XML responses captured from `https://www.theseus.fi/server/oai/request`:
 - `sample_list_records_xoai.xml` & `sample_list_records_oai_dc.xml`
 - `sample_get_record_xoai.xml` & `sample_get_record_oai_dc.xml`
 
-## Current Test Suites (28 Passing Tests)
+## Current Test Suites (30 Passing Tests)
 1. **`tests/test_parser.py`**
    - Parses real `xoai` and `oai_dc` fixtures end-to-end.
    - Verifies missing abstract handling and multi-author preservation.
@@ -36,3 +36,5 @@ Real XML responses captured from `https://www.theseus.fi/server/oai/request`:
    - Verifies `Insufficient` evidence refuses without calling the LLM and `Weak` evidence qualifies conclusions.
    - Verifies prompt-injection text inside abstracts is treated as untrusted data.
    - Verifies JSON-repair retry, Ollama unavailability errors, explicit API consent enforcement, string-to-list coercion for objectives/limitations, and `/api/providers` + `/api/synthesize` routes.
+6. **`tests/test_evaluation.py`**
+   - Verifies empty evaluation state handling, refusal correctness, Precision@5, SQLite citation existence, JSON export, and `/evaluate` + `/api/evaluation` routes.

@@ -28,10 +28,22 @@ class NoOpReranker:
         return candidates[:top_k]
 
 
+_FTS_STOPWORDS = {
+    "what", "which", "how", "are", "there", "that", "this", "with", "from", "about",
+    "metropolia", "thesis", "theses", "research", "study", "studies", "evidence",
+    "sufficient", "identify", "gaps", "gap", "topics", "topic", "related", "appear",
+    "investigate", "examine", "explore", "address", "connect", "applications",
+}
+
+
 def _sanitize_fts_query(query: str) -> str:
-    """Convert free text into a safe FTS5 OR query across alphanumeric tokens."""
+    """Convert free text into a safe FTS5 OR query across meaningful tokens."""
     tokens = re.findall(r"\w+", query, flags=re.UNICODE)
-    cleaned = [t.strip() for t in tokens if len(t.strip()) >= 2]
+    cleaned = [
+        t.strip()
+        for t in tokens
+        if len(t.strip()) >= 2 and t.strip().lower() not in _FTS_STOPWORDS
+    ]
     if not cleaned:
         return ""
     return " OR ".join(f'"{t}"' for t in cleaned[:12])

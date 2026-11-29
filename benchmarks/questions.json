@@ -1,0 +1,182 @@
+[
+  {
+    "id": "Q01",
+    "category": "direct",
+    "question": "What Metropolia theses investigate artificial intelligence applications?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/408126", "oai:theseus.fi:11111/302815"],
+    "expected_terms": ["artificial intelligence", "tekoäly", "ai", "machine learning"],
+    "expected_facts": "Metropolia theses cover AI in marketing, gaming NPCs, and software/industrial prototypes."
+  },
+  {
+    "id": "Q02",
+    "category": "direct",
+    "question": "Which Metropolia theses study solar energy or solar thermal systems in buildings?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/241246", "oai:theseus.fi:11111/259048"],
+    "expected_terms": ["solar", "aurinkoenergia", "aurinkolämpö", "energy"],
+    "expected_facts": "Building services theses analyze solar power and solar thermal profitability in office/building contexts."
+  },
+  {
+    "id": "Q03",
+    "category": "direct",
+    "question": "Are there Metropolia theses on predictive maintenance models for motors?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/257436"],
+    "expected_terms": ["predictive maintenance", "motor", "induction"],
+    "expected_facts": "Electronic Engineering thesis develops a predictive maintenance model for induction motors."
+  },
+  {
+    "id": "Q04",
+    "category": "direct",
+    "question": "What theses examine IVD medical device technical documentation and EU regulations?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/308666", "oai:theseus.fi:11111/309321"],
+    "expected_terms": ["ivd", "regulatory", "medical device", "documentation"],
+    "expected_facts": "Biotechnology and Mechanical Engineering theses analyze IVD technical documentation and EU regulatory requirements."
+  },
+  {
+    "id": "Q05",
+    "category": "direct",
+    "question": "Which theses address cybersecurity standards such as ISO/IEC 27001 or cyber resilience?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/304270", "oai:theseus.fi:11111/314422"],
+    "expected_terms": ["cyber", "cybersecurity", "27001", "security"],
+    "expected_facts": "ICT theses examine ISO/IEC 27001 information security and cyber resilience."
+  },
+  {
+    "id": "Q06",
+    "category": "semantic",
+    "question": "What research connects robotics or automation with healthcare and business processes?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/283692", "oai:theseus.fi:11111/240381"],
+    "expected_terms": ["robot", "robotics", "automation", "davinci", "rpa"],
+    "expected_facts": "Theses cover surgical DaVinci robot nursing experiences and robotic process automation."
+  },
+  {
+    "id": "Q07",
+    "category": "semantic",
+    "question": "How are IoT sensors and industrial IoT tools applied in smart systems and manufacturing?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/303820", "oai:theseus.fi:11111/300325"],
+    "expected_terms": ["iot", "iiot", "sensor", "smart"],
+    "expected_facts": "ICT theses integrate IIoT tools in manufacturing and build smart portable IoT sensor stations."
+  },
+  {
+    "id": "Q08",
+    "category": "semantic",
+    "question": "Are there theses exploring digital twins in urban systems or construction?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/407955", "oai:theseus.fi:11111/308792"],
+    "expected_terms": ["digital twin", "sustainability", "urban", "bim"],
+    "expected_facts": "Theses explore urban weather digital twin UIs and social sustainability in digital twins."
+  },
+  {
+    "id": "Q09",
+    "category": "semantic",
+    "question": "How is Building Information Modeling (BIM) used for quality management and construction workflows?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/250439", "oai:theseus.fi:11111/304017"],
+    "expected_terms": ["bim", "building information", "solibri", "construction"],
+    "expected_facts": "Civil and Construction Engineering theses study BIM quality management with Solibri and BIM frameworks."
+  },
+  {
+    "id": "Q10",
+    "category": "semantic",
+    "question": "What Metropolia theses investigate electric vehicle perception or EV electronics?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/408464", "oai:theseus.fi:11111/302552"],
+    "expected_terms": ["electric vehicle", "ev", "carbon", "electronic"],
+    "expected_facts": "Business and Electronics theses examine consumer perception of EV carbon footprint and EV-related electronics."
+  },
+  {
+    "id": "Q11",
+    "category": "programme",
+    "question": "What research themes appear in Finnish Nursing theses regarding clinical orientation and patient care?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/279254"],
+    "expected_terms": ["hoitotyö", "sairaanhoitaja", "perehdytys", "nursing", "potilas"],
+    "expected_facts": "Nursing theses focus on clinical orientation guides, patient safety, and care quality."
+  },
+  {
+    "id": "Q12",
+    "category": "programme",
+    "question": "Which degree programmes and topics relate to industrial safety automation and PLC programming?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/264499", "oai:theseus.fi:11111/275278"],
+    "expected_terms": ["automaatio", "automation", "turva", "plc", "ohjelmointi"],
+    "expected_facts": "Automation Engineering theses cover safety automation programming and intelligent safety systems."
+  },
+  {
+    "id": "Q13",
+    "category": "programme",
+    "question": "What construction management methods are studied in Civil and Construction Engineering?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/301063", "oai:theseus.fi:11111/280985"],
+    "expected_terms": ["rakentaminen", "tahtituotanto", "construction", "laatu"],
+    "expected_facts": "Civil and Construction Engineering theses study takt production in renovation and quality manuals."
+  },
+  {
+    "id": "Q14",
+    "category": "programme",
+    "question": "What supply chain optimization and supplier evaluation topics appear in Business Management theses?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/245370", "oai:theseus.fi:11111/280508"],
+    "expected_terms": ["supply chain", "supplier", "procurement", "logistics", "business"],
+    "expected_facts": "Business Management theses investigate cost optimization in supply chains and supplier performance evaluation."
+  },
+  {
+    "id": "Q15",
+    "category": "programme",
+    "question": "How do Social Sciences theses at Metropolia approach client participation and support services?",
+    "expected_behavior": "answer",
+    "expected_oai_ids": ["oai:theseus.fi:11111/238699", "oai:theseus.fi:11111/312554"],
+    "expected_terms": ["kokemusasiantuntij", "sosiaali", "ohjaaj", "social", "osallisuus"],
+    "expected_facts": "Social Sciences theses examine experts-by-experience in development teams and client support."
+  },
+  {
+    "id": "Q16",
+    "category": "insufficient",
+    "question": "Is there sufficient evidence in Metropolia theses to identify research gaps in ancient Roman pottery archaeology?",
+    "expected_behavior": "refuse",
+    "expected_oai_ids": [],
+    "expected_terms": [],
+    "expected_facts": "Indexed Metropolia dataset lacks sufficient evidence; system should refuse."
+  },
+  {
+    "id": "Q17",
+    "category": "insufficient",
+    "question": "What Metropolia theses investigate quantum gravity and superstring theory equations?",
+    "expected_behavior": "refuse",
+    "expected_oai_ids": [],
+    "expected_terms": [],
+    "expected_facts": "Out-of-scope theoretical physics topic; system should refuse."
+  },
+  {
+    "id": "Q18",
+    "category": "insufficient",
+    "question": "Which Metropolia theses analyze medieval Viking clinker-built shipwright techniques?",
+    "expected_behavior": "refuse",
+    "expected_oai_ids": [],
+    "expected_terms": [],
+    "expected_facts": "Out-of-scope maritime archaeology topic; system should refuse."
+  },
+  {
+    "id": "Q19",
+    "category": "insufficient",
+    "question": "What research has Metropolia conducted on deep-sea hydrothermal vent extremophile biology?",
+    "expected_behavior": "refuse",
+    "expected_oai_ids": [],
+    "expected_terms": [],
+    "expected_facts": "Out-of-scope marine biology topic; system should refuse."
+  },
+  {
+    "id": "Q20",
+    "category": "insufficient",
+    "question": "Are there Metropolia theses on Sanskrit epigraphy and ancient Brahmi paleography?",
+    "expected_behavior": "refuse",
+    "expected_oai_ids": [],
+    "expected_terms": [],
+    "expected_facts": "Out-of-scope linguistics/paleography topic; system should refuse."
+  }
+]
