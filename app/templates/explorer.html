@@ -2,18 +2,20 @@
 {% block title %}Research Explorer · ThesisLens{% endblock %}
 
 {% block content %}
-<section class="status-strip" aria-label="Dataset status">
-  <div class="stat-pill">
-    <span class="stat-label">Indexed Theses</span>
-    <strong class="stat-value">{{ status.total_theses }}</strong>
+<section class="meta-bar" aria-label="Dataset status">
+  <div class="meta-item">
+    <span class="meta-label">Indexed</span>
+    <strong class="meta-value">{{ status.total_theses }} theses</strong>
   </div>
-  <div class="stat-pill">
-    <span class="stat-label">Topic Clusters</span>
-    <strong class="stat-value">{{ status.total_clusters }}</strong>
+  <span class="meta-divider" aria-hidden="true"></span>
+  <div class="meta-item">
+    <span class="meta-label">Clusters</span>
+    <strong class="meta-value">{{ status.total_clusters }} topics</strong>
   </div>
-  <div class="stat-pill">
-    <span class="stat-label">Last Harvest</span>
-    <strong class="stat-value">
+  <span class="meta-divider" aria-hidden="true"></span>
+  <div class="meta-item">
+    <span class="meta-label">Last Harvest</span>
+    <strong class="meta-value">
       {% if status.last_harvest and status.last_harvest.finished_at %}
         {{ status.last_harvest.finished_at[:10] }}
       {% else %}
@@ -21,37 +23,57 @@
       {% endif %}
     </strong>
   </div>
-  <div class="stat-pill">
-    <span class="stat-label">Embeddings</span>
-    <strong class="stat-value">{{ status.embedding_model }}</strong>
+  <span class="meta-divider" aria-hidden="true"></span>
+  <div class="meta-item">
+    <span class="meta-label">Embeddings</span>
+    <strong class="meta-value mono">{{ status.embedding_model }}</strong>
   </div>
-  <div class="stat-pill">
-    <span class="stat-label">Local LLM</span>
-    <strong class="stat-value">{{ status.llm_provider }}</strong>
+  <span class="meta-divider" aria-hidden="true"></span>
+  <div class="meta-item">
+    <span class="meta-label">Local LLM</span>
+    <strong class="meta-value">{{ status.llm_provider }}</strong>
   </div>
 </section>
 
-<section class="search-panel card">
-  <h1>Explore Metropolia Theses</h1>
-  <p class="subtitle">
-    Hybrid semantic + lexical search across Finnish and English Metropolia theses from Theseus.fi.
-  </p>
+<section class="surface search-shell">
+  <div class="search-header">
+    <div>
+      <h1>Explore Metropolia Theses</h1>
+      <p class="subtitle">
+        Hybrid semantic and lexical search across Finnish and English theses from Theseus.fi.
+      </p>
+    </div>
+  </div>
 
   <form id="search-form" class="search-form">
-    <input
-      type="text"
-      id="query-input"
-      name="query"
-      placeholder="e.g., Predictive maintenance using Edge AI in smart buildings"
-      maxlength="500"
-      required
-    />
-    <button type="submit" id="search-btn">Search</button>
+    <div class="search-input-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+        <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input
+        type="text"
+        id="query-input"
+        name="query"
+        placeholder="Search a research topic, technology, or Finnish/English phrase…"
+        maxlength="500"
+        autocomplete="off"
+        required
+      />
+      <kbd class="kbd-hint" aria-hidden="true">Enter</kbd>
+    </div>
+    <button type="submit" id="search-btn" class="btn-primary">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M20 20L16.2 16.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      <span>Search</span>
+    </button>
   </form>
 
   <div class="filters-row">
-    <label>
-      Year from
+    <label class="filter-field">
+      <span>Year from</span>
       <select id="filter-year-from">
         <option value="">Any</option>
         {% for yr in status.years %}
@@ -59,8 +81,8 @@
         {% endfor %}
       </select>
     </label>
-    <label>
-      Year to
+    <label class="filter-field">
+      <span>Year to</span>
       <select id="filter-year-to">
         <option value="">Any</option>
         {% for yr in status.years %}
@@ -68,8 +90,8 @@
         {% endfor %}
       </select>
     </label>
-    <label>
-      Language
+    <label class="filter-field">
+      <span>Language</span>
       <select id="filter-language">
         <option value="all">All</option>
         {% for lang in status.languages %}
@@ -77,50 +99,66 @@
         {% endfor %}
       </select>
     </label>
-    <label>
-      Cluster
+    <label class="filter-field filter-cluster">
+      <span>Topic cluster</span>
       <select id="filter-cluster">
         <option value="all">All clusters</option>
       </select>
     </label>
+    <button type="button" id="reset-filters-btn" class="btn-ghost">Reset</button>
   </div>
 </section>
 
 <section class="explorer-grid">
-  <div class="card map-card">
-    <div class="card-header">
-      <h2>2D Research Topic Map</h2>
-      <span id="map-meta" class="muted">Loading map…</span>
+  <div class="surface map-card">
+    <div class="panel-header">
+      <div>
+        <h2>Semantic Landscape of Metropolia Theses</h2>
+        <p class="panel-subtitle">
+          2D UMAP projection of 384-dim multilingual embeddings; nearby points share similar topics.
+        </p>
+      </div>
+      <span id="map-meta" class="count-pill">Loading…</span>
     </div>
     <div id="research-map" class="plotly-box"></div>
-    <p class="map-note muted">
-      Note: 2D UMAP coordinates visualize semantic similarity for exploration; click any point to inspect thesis details.
+    <p class="panel-footnote">
+      Source: Theseus.fi OAI-PMH (<code>xoai</code>, set <code>com_11111_52070</code>) · Click any point to inspect thesis details.
     </p>
   </div>
 
-  <div class="card results-card">
-    <div class="card-header">
-      <h2>Related Theses</h2>
-      <span id="results-meta" class="muted">Enter a query to search</span>
+  <div class="surface results-card">
+    <div class="panel-header">
+      <div>
+        <h2>Related Thesis Results</h2>
+        <p class="panel-subtitle">Ranked by Hybrid RAG (cosine similarity + FTS5 BM25)</p>
+      </div>
+      <span id="results-meta" class="count-pill">Idle</span>
     </div>
     <div id="results-list" class="results-list">
       <div class="empty-state">
-        Enter a research topic or keyword above to search indexed Metropolia theses.
+        <p class="empty-title">Start exploring the archive</p>
+        <p class="empty-desc">Enter a research topic or keyword above to retrieve related Metropolia theses.</p>
       </div>
     </div>
   </div>
 </section>
 
-<div id="thesis-modal" class="modal hidden" role="dialog" aria-modal="true">
-  <div class="modal-content card">
-    <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+<div id="thesis-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-content surface">
+    <div class="modal-top">
+      <span class="modal-kicker">Thesis Record</span>
+      <button id="modal-close" class="modal-close" aria-label="Close">&times;</button>
+    </div>
     <h3 id="modal-title"></h3>
-    <div id="modal-meta" class="muted"></div>
+    <div id="modal-meta" class="modal-meta"></div>
+    <div class="modal-divider"></div>
     <p id="modal-abstract" class="modal-abstract"></p>
     <div id="modal-tags" class="tag-row"></div>
-    <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-link">
-      Open original record on Theseus.fi &rarr;
-    </a>
+    <div class="modal-actions">
+      <a id="modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+        Open original record on Theseus.fi &nearr;
+      </a>
+    </div>
   </div>
 </div>
 {% endblock %}

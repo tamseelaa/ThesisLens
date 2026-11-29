@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{% block title %}ThesisLens for Metropolia{% endblock %}</title>
+  <title>{% block title %}ThesisLens · Metropolia Research Intelligence{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}" />
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
@@ -11,24 +12,44 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-badge">Metropolia</span>
-        <a href="{{ url_for('main.explorer') }}" class="brand-name">ThesisLens</a>
+        <a href="{{ url_for('main.explorer') }}" class="brand-link">
+          <svg class="brand-logo" width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect width="24" height="24" rx="6" fill="#18181b"/>
+            <path d="M6.5 16L10.5 9.5L15.5 13L17.5 7.5" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10.5 9.5L17.5 7.5" stroke="#71717a" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="6.5" cy="16" r="2" fill="#fafafa"/>
+            <circle cx="10.5" cy="9.5" r="2" fill="#fafafa"/>
+            <circle cx="15.5" cy="13" r="1.8" fill="#fafafa"/>
+            <circle cx="17.5" cy="7.5" r="2.5" fill="#e84800"/>
+          </svg>
+          <span class="brand-name">ThesisLens</span>
+        </a>
+        <span class="brand-org">Metropolia</span>
       </div>
-      <nav class="nav-links">
-        <a href="{{ url_for('main.explorer') }}" class="nav-link active">Research Explorer</a>
-        <span class="nav-link disabled" title="Coming in Day 3–4">Research Analysis</span>
-        <span class="nav-link disabled" title="Coming in Day 5">Evaluation</span>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="{{ url_for('main.explorer') }}" class="nav-link {% if request.endpoint == 'main.explorer' %}active{% endif %}">
+          Research Explorer
+        </a>
+        <a href="{{ url_for('research.analysis_page') }}" class="nav-link {% if request.endpoint == 'research.analysis_page' %}active{% endif %}">
+          Research Analysis
+        </a>
+        <span class="nav-link disabled" title="Coming in evaluation milestone">
+          Evaluation <span class="nav-pill">Soon</span>
+        </span>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main class="container main-content">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="footer">
-    <div class="container">
-      ThesisLens · Evidence-grounded Metropolia thesis intelligence (Theseus OAI-PMH <code>xoai</code>)
+    <div class="container footer-inner">
+      <span>ThesisLens · Evidence-grounded Metropolia thesis discovery</span>
+      <span class="footer-sep">·</span>
+      <span>Source: Theseus.fi OAI-PMH (<code>xoai</code>)</span>
     </div>
   </footer>
   {% block scripts %}{% endblock %}
