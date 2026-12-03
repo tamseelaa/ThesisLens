@@ -24,6 +24,52 @@ Metropolia publishes thousands of bachelor's and master's theses in Theseus.fi a
 
 ---
 
+## Screenshots
+
+### 1. Research Explorer (`/research`)
+Hybrid semantic + FTS5 search across 2,119 Metropolia theses with an interactive 8-cluster 2D UMAP topic map and ranked results:
+
+![Research Explorer — 2D UMAP Topic Map and Hybrid Search](docs/screenshots/01-research-explorer-map.png)
+
+Cross-lingual retrieval (English query `"Artificial Intelligence"` matching Finnish theses) with year, language, and topic-cluster filters:
+
+![Research Explorer — Cross-Lingual Filtered Search](docs/screenshots/02-research-explorer-filtered.png)
+
+### 2. Research Gap & Programme Analysis (`/analysis`)
+Compact query & threshold toolbar, unified **Evidence Level** strip (`Strong` / `Weak` / `Insufficient`), deterministic theme counts, and two-tier **Degree-Programme Finder** (direct metadata vs. inferred matches):
+
+![Research Analysis — Evidence Quality, Themes, and Programme Finder](docs/screenshots/04-research-analysis-gap-and-programmes.png)
+
+Local-first grounded AI proposal synthesis via Ollama (`qwen2.5:1.5b`) with server-side `oai_id` citation verification:
+
+![Research Analysis — Grounded AI Proposal Brief](docs/screenshots/07-proposal-ai-grounded-result.png)
+
+### 3. Evaluation Dashboard (`/evaluate`)
+20-question pilot benchmark comparing Plain LLM (Baseline A) against Theseus-Grounded RAG (Experimental B):
+
+![Evaluation Dashboard — Summary Metrics and Chart](docs/screenshots/08-evaluation-dashboard-summary.png)
+
+> [!TIP]
+> **Want to see more?** Expand the section below for guardrail states, live Ollama synthesis, and the full 20-question benchmark table.
+
+<details>
+<summary><h3>More Screenshots (Guardrails, Proposal Synthesis States, and Full 20-Question Table)</h3></summary>
+
+- **Low-similarity filter guardrail (`/research`):**
+  ![Low-Similarity Filter Guardrail](docs/screenshots/03-research-explorer-low-similarity-guard.png)
+- **Deterministic proposal template before AI synthesis (`/analysis`):**
+  ![Deterministic Proposal Template](docs/screenshots/05-proposal-template-deterministic.png)
+- **Live local Ollama synthesis in progress (`/analysis`):**
+  ![AI Synthesis In Progress](docs/screenshots/06-proposal-ai-synthesizing.png)
+- **Question-level benchmark table (`Q01–Q13`):**
+  ![Evaluation Table Part 1](docs/screenshots/09-evaluation-questions-part1.png)
+- **Question-level benchmark table (`Q07–Q20`, including out-of-scope refusal checks):**
+  ![Evaluation Table Part 2](docs/screenshots/10-evaluation-questions-part2.png)
+
+</details>
+
+---
+
 ## Architecture
 
 ```mermaid
